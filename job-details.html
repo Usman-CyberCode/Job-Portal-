@@ -23,11 +23,15 @@
     </header>
 
     <main class="container details-layout">
-      <div id="job-details-content"></div>
+      <div>
+        <div id="job-details-content"></div>
+        <div id="company-info-card" style="margin-top:1.5rem;"></div>
+      </div>
 
       <aside>
-        <div class="card" id="apply-card">
-          <h3 style="font-size:1.2rem; font-weight:700; margin-bottom:1rem;">Apply for this Position</h3>
+        <div class="card" id="apply-card" style="position:sticky; top:96px;">
+          <h3 style="font-size:1.25rem; font-weight:800; color:var(--navy-deep); margin-bottom:0.35rem;">Apply for this Position</h3>
+          <p class="text-muted" style="font-size:0.88rem; margin-bottom:1.15rem;">Submit your application directly to the hiring team.</p>
           <div id="apply-alert"></div>
           <form id="apply-form">
             <div class="form-group">
@@ -42,7 +46,7 @@
               <label class="form-label" for="apply-cover">Cover Letter / Note</label>
               <textarea id="apply-cover" class="form-control" rows="4" placeholder="Briefly explain why you're a great fit..." required></textarea>
             </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;">Submit Application</button>
+            <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">Apply Now</button>
           </form>
           <button type="button" id="save-job-btn" class="btn btn-secondary" style="width:100%; margin-top:0.75rem;">
             Save Job

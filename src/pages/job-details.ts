@@ -2,6 +2,7 @@ import { initNavbar } from '../components/navbar.js';
 import { escapeHtml, getEl, getQueryParam } from '../utils/dom.js';
 import {
   getApplications,
+  getCompanies,
   getCurrentUser,
   getJobs,
   getSavedJobIds,
@@ -15,6 +16,7 @@ const jobId = getQueryParam('id');
 const job = getJobs().find((j) => j.id === jobId);
 
 const detailsContainer = getEl<HTMLElement>('job-details-content');
+const companyInfoContainer = getEl<HTMLElement>('company-info-card');
 const applyForm = getEl<HTMLFormElement>('apply-form');
 const applyAlert = getEl<HTMLElement>('apply-alert');
 const applyName = getEl<HTMLInputElement>('apply-name');
@@ -41,16 +43,16 @@ if (!job && detailsContainer) {
     <div class="card animate-fade-in">
       <div class="job-card-header">
         <div style="display:flex; gap:1rem; align-items:center;">
-          <div class="company-avatar" style="width:56px; height:56px; font-size:1.2rem;">${escapeHtml(job.companyLogo)}</div>
+          <div class="company-avatar" style="width:60px; height:60px; font-size:1.25rem;">${escapeHtml(job.companyLogo)}</div>
           <div>
-            <h1 style="font-size:1.65rem; font-weight:800;">${escapeHtml(job.title)}</h1>
+            <h1 style="font-size:1.75rem; font-weight:800; color:var(--navy-deep);">${escapeHtml(job.title)}</h1>
             <p class="job-company">${escapeHtml(job.company)} • ${escapeHtml(job.location)}</p>
           </div>
         </div>
         <span class="badge badge-navy">${escapeHtml(job.type)}</span>
       </div>
 
-      <div class="job-meta" style="padding:1rem 0; border-top:1px solid var(--gray-100); border-bottom:1px solid var(--gray-100);">
+      <div class="job-meta" style="padding:1rem 0; border-top:1px solid var(--bg-subtle); border-bottom:1px solid var(--bg-subtle);">
         <span>💼 ${escapeHtml(job.experience)}</span>
         <span>💰 ${escapeHtml(job.salary)}</span>
         <span>📂 ${escapeHtml(job.category)}</span>
@@ -58,25 +60,43 @@ if (!job && detailsContainer) {
       </div>
 
       <div style="margin-top:1.5rem;">
-        <h3 style="font-size:1.15rem; margin-bottom:0.6rem;">Role Overview</h3>
+        <h3 style="font-size:1.15rem; font-weight:700; color:var(--navy-deep); margin-bottom:0.6rem;">Role Overview</h3>
         <p class="text-muted">${escapeHtml(job.description)}</p>
       </div>
 
       <div style="margin-top:1.5rem;">
-        <h3 style="font-size:1.15rem; margin-bottom:0.6rem;">Key Responsibilities</h3>
+        <h3 style="font-size:1.15rem; font-weight:700; color:var(--navy-deep); margin-bottom:0.6rem;">Key Responsibilities</h3>
         <ul class="details-list">
           ${job.responsibilities.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
         </ul>
       </div>
 
       <div style="margin-top:1.5rem;">
-        <h3 style="font-size:1.15rem; margin-bottom:0.6rem;">Requirements</h3>
+        <h3 style="font-size:1.15rem; font-weight:700; color:var(--navy-deep); margin-bottom:0.6rem;">Requirements</h3>
         <ul class="details-list">
           ${job.requirements.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
         </ul>
       </div>
     </div>
   `;
+
+  const company = getCompanies().find((c) => c.name === job.company);
+  if (companyInfoContainer) {
+    companyInfoContainer.innerHTML = `
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+          <h3 style="font-size:1.15rem; font-weight:700; color:var(--navy-deep);">About ${escapeHtml(job.company)}</h3>
+          ${company?.verified ? '<span class="badge badge-success">Verified Employer</span>' : ''}
+        </div>
+        <p class="text-muted" style="margin-bottom:0.85rem;">${escapeHtml(company?.description ?? 'Leading organization hiring top talent on JobBridge.')}</p>
+        <div class="job-meta" style="margin:0;">
+          <span>🏢 ${escapeHtml(company?.industry ?? job.category)}</span>
+          <span>👥 ${escapeHtml(company?.size ?? '50-200 employees')}</span>
+          <span>📍 ${escapeHtml(company?.location ?? job.location)}</span>
+        </div>
+      </div>
+    `;
+  }
 }
 
 function updateSaveButton(): void {

@@ -22,29 +22,39 @@
       </div>
     </header>
 
-    <section class="page-header">
-      <div class="container">
-        <h1>My Applications</h1>
-        <p>Track the status of your submitted job applications</p>
-      </div>
-    </section>
+    <div class="dashboard-shell">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-heading">Candidate Menu</div>
+        <a href="candidate-dashboard.html" class="sidebar-link">🏠 Overview</a>
+        <a href="applications.html" class="sidebar-link active">📄 My Applications</a>
+        <a href="jobs.html" class="sidebar-link">🔍 Browse Jobs</a>
+      </aside>
 
-    <main class="container dashboard-container">
-      <div class="table-wrapper">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Job Title</th>
-              <th>Company</th>
-              <th>Applied Date</th>
-              <th>Status</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="applications-tbody"></tbody>
-        </table>
-      </div>
-    </main>
+      <main class="dashboard-main">
+        <div class="dashboard-header-bar">
+          <div>
+            <h1 style="font-size:1.75rem; font-weight:800; color:var(--navy-deep);">My Applications</h1>
+            <p class="text-muted">Track the status of your submitted job applications</p>
+          </div>
+          <a href="jobs.html" class="btn btn-primary">Find More Jobs</a>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Applied Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="applications-tbody"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
 
     <script type="module" src="dist/pages/applications.js"></script>
   </body>

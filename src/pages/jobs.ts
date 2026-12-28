@@ -10,9 +10,14 @@ const locationInput = getEl<HTMLInputElement>('filter-location');
 const categorySelect = getEl<HTMLSelectElement>('filter-category');
 const typeSelect = getEl<HTMLSelectElement>('filter-type');
 const experienceSelect = getEl<HTMLSelectElement>('filter-experience');
+const sortSelect = getEl<HTMLSelectElement>('sort-jobs');
 const resetBtn = getEl<HTMLButtonElement>('reset-filters-btn');
 const jobsList = getEl<HTMLElement>('jobs-list');
 const jobsCount = getEl<HTMLElement>('jobs-count');
+const paginationEl = getEl<HTMLElement>('jobs-pagination');
+
+const PAGE_SIZE = 4;
+let currentPage = 1;
 
 if (categorySelect) {
   INITIAL_CATEGORIES.forEach((cat) => {
@@ -23,7 +28,6 @@ if (categorySelect) {
   });
 }
 
-// Pre-fill from URL query parameters
 if (keywordInput) keywordInput.value = getQueryParam('keyword');
 if (locationInput) locationInput.value = getQueryParam('location');
 if (categorySelect) categorySelect.value = getQueryParam('category');
@@ -34,8 +38,9 @@ function renderJobs(): void {
   const category = categorySelect?.value ?? '';
   const type = typeSelect?.value ?? '';
   const experience = experienceSelect?.value ?? '';
+  const sortBy = sortSelect?.value ?? 'newest';
 
-  const filtered = getJobs().filter((job) => {
+  let filtered = getJobs().filter((job) => {
     if (job.status !== 'Active') return false;
     const matchesKeyword =
       !keyword ||
@@ -48,6 +53,18 @@ function renderJobs(): void {
     const matchesExp = !experience || job.experience === experience;
     return matchesKeyword && matchesLocation && matchesCategory && matchesType && matchesExp;
   });
+
+  if (sortBy === 'title') {
+    filtered = [...filtered].sort((a, b) => a.title.localeCompare(b.title));
+  } else if (sortBy === 'company') {
+    filtered = [...filtered].sort((a, b) => a.company.localeCompare(b.company));
+  }
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  if (currentPage > totalPages) currentPage = totalPages;
+
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const pageItems = filtered.slice(start, start + PAGE_SIZE);
 
   if (jobsCount) {
     jobsCount.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'job' : 'jobs'}`;
@@ -62,10 +79,11 @@ function renderJobs(): void {
         <p class="text-muted">Try adjusting your search keywords or clearing some filters.</p>
       </div>
     `;
+    if (paginationEl) paginationEl.innerHTML = '';
     return;
   }
 
-  jobsList.innerHTML = filtered
+  jobsList.innerHTML = pageItems
     .map(
       (job) => `
       <article class="card card-hover animate-fade-in">
@@ -94,11 +112,58 @@ function renderJobs(): void {
     `
     )
     .join('');
+
+  renderPagination(totalPages);
 }
 
-[keywordInput, locationInput].forEach((el) => el?.addEventListener('input', renderJobs));
-[categorySelect, typeSelect, experienceSelect].forEach((el) =>
-  el?.addEventListener('change', renderJobs)
+function renderPagination(totalPages: number): void {
+  if (!paginationEl) return;
+  if (totalPages <= 1) {
+    paginationEl.innerHTML = '';
+    return;
+  }
+
+  let html = `<button type="button" class="btn btn-secondary btn-sm" id="prev-page-btn" ${currentPage === 1 ? 'disabled' : ''}>← Prev</button>`;
+  for (let i = 1; i <= totalPages; i++) {
+    html += `<button type="button" class="btn ${i === currentPage ? 'btn-primary' : 'btn-secondary'} btn-sm page-num-btn" data-page="${i}">${i}</button>`;
+  }
+  html += `<button type="button" class="btn btn-secondary btn-sm" id="next-page-btn" ${currentPage === totalPages ? 'disabled' : ''}>Next →</button>`;
+
+  paginationEl.innerHTML = html;
+
+  getEl<HTMLButtonElement>('prev-page-btn')?.addEventListener('click', () => {
+    if (currentPage > 1) {
+      currentPage--;
+      renderJobs();
+    }
+  });
+
+  getEl<HTMLButtonElement>('next-page-btn')?.addEventListener('click', () => {
+    if (currentPage < totalPages) {
+      currentPage++;
+      renderJobs();
+    }
+  });
+
+  paginationEl.querySelectorAll<HTMLButtonElement>('.page-num-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      currentPage = Number(btn.dataset.page || '1');
+      renderJobs();
+    });
+  });
+}
+
+[keywordInput, locationInput].forEach((el) =>
+  el?.addEventListener('input', () => {
+    currentPage = 1;
+    renderJobs();
+  })
+);
+[categorySelect, typeSelect, experienceSelect, sortSelect].forEach((el) =>
+  el?.addEventListener('change', () => {
+    currentPage = 1;
+    renderJobs();
+  })
 );
 
 resetBtn?.addEventListener('click', () => {
@@ -107,6 +172,8 @@ resetBtn?.addEventListener('click', () => {
   if (categorySelect) categorySelect.value = '';
   if (typeSelect) typeSelect.value = '';
   if (experienceSelect) experienceSelect.value = '';
+  if (sortSelect) sortSelect.value = 'newest';
+  currentPage = 1;
   renderJobs();
 });
 

@@ -22,24 +22,32 @@
       </div>
     </header>
 
-    <section class="page-header">
-      <div class="container">
-        <h1>Admin Control Panel</h1>
-        <p>Manage platform jobs, registered users, and verified companies</p>
-      </div>
-    </section>
+    <div class="dashboard-shell">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-heading">Admin Control</div>
+        <a href="admin-dashboard.html" class="sidebar-link active">🛡️ Platform Overview</a>
+        <a href="jobs.html" class="sidebar-link">💼 Public Job Board</a>
+      </aside>
 
-    <main class="container dashboard-container">
-      <div class="stats-grid" id="admin-stats"></div>
+      <main class="dashboard-main">
+        <div class="dashboard-header-bar">
+          <div>
+            <h1 style="font-size:1.75rem; font-weight:800; color:var(--navy-deep);">Admin Control Panel</h1>
+            <p class="text-muted">Manage platform jobs, registered users, and company verifications</p>
+          </div>
+        </div>
 
-      <div class="tab-bar">
-        <button type="button" class="tab-btn active" id="tab-jobs">Manage Jobs</button>
-        <button type="button" class="tab-btn" id="tab-users">Manage Users</button>
-        <button type="button" class="tab-btn" id="tab-companies">Manage Companies</button>
-      </div>
+        <div class="stats-grid" id="admin-stats"></div>
 
-      <div class="table-wrapper" id="admin-table-container"></div>
-    </main>
+        <div class="tab-bar">
+          <button type="button" class="tab-btn active" id="tab-jobs">Manage Jobs</button>
+          <button type="button" class="tab-btn" id="tab-users">Manage Users</button>
+          <button type="button" class="tab-btn" id="tab-companies">Company Verification</button>
+        </div>
+
+        <div class="table-wrapper" id="admin-table-container"></div>
+      </main>
+    </div>
 
     <script type="module" src="dist/pages/admin-dashboard.js"></script>
   </body>

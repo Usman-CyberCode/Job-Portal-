@@ -22,51 +22,58 @@
       </div>
     </header>
 
-    <section class="page-header">
-      <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
-        <div>
-          <h1 id="employer-welcome">Employer Dashboard</h1>
-          <p>Manage your posted jobs and review candidate applications</p>
+    <div class="dashboard-shell">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-heading">Employer Menu</div>
+        <a href="employer-dashboard.html" class="sidebar-link active">📊 Overview</a>
+        <a href="post-job.html" class="sidebar-link">➕ Post a Job</a>
+        <a href="jobs.html" class="sidebar-link">💼 View Public Board</a>
+      </aside>
+
+      <main class="dashboard-main">
+        <div class="dashboard-header-bar">
+          <div>
+            <h1 id="employer-welcome" style="font-size:1.75rem; font-weight:800; color:var(--navy-deep);">Employer Dashboard</h1>
+            <p class="text-muted">Manage your active job listings and review candidate applications</p>
+          </div>
+          <a href="post-job.html" class="btn btn-primary">+ Post New Job</a>
         </div>
-        <a href="post-job.html" class="btn btn-secondary">+ Post New Job</a>
-      </div>
-    </section>
 
-    <main class="container dashboard-container">
-      <div class="stats-grid" id="employer-stats"></div>
+        <div class="stats-grid" id="employer-stats"></div>
 
-      <h2 style="font-size:1.25rem; font-weight:700; margin-bottom:1rem;">Your Job Listings</h2>
-      <div class="table-wrapper" style="margin-bottom:2.5rem;">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Job Title</th>
-              <th>Location</th>
-              <th>Type</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="employer-jobs-tbody"></tbody>
-        </table>
-      </div>
+        <h2 style="font-size:1.25rem; font-weight:700; color:var(--navy-deep); margin-bottom:1rem;">Active Job Listings</h2>
+        <div class="table-wrapper" style="margin-bottom:2.5rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Job Title</th>
+                <th>Location</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="employer-jobs-tbody"></tbody>
+          </table>
+        </div>
 
-      <h2 style="font-size:1.25rem; font-weight:700; margin-bottom:1rem;">Recent Candidate Applications</h2>
-      <div class="table-wrapper">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Candidate</th>
-              <th>Role</th>
-              <th>Applied Date</th>
-              <th>Status</th>
-              <th>Update Status</th>
-            </tr>
-          </thead>
-          <tbody id="employer-apps-tbody"></tbody>
-        </table>
-      </div>
-    </main>
+        <h2 style="font-size:1.25rem; font-weight:700; color:var(--navy-deep); margin-bottom:1rem;">Recent Applicants</h2>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Candidate</th>
+                <th>Role</th>
+                <th>Applied Date</th>
+                <th>Status</th>
+                <th>Update Status</th>
+              </tr>
+            </thead>
+            <tbody id="employer-apps-tbody"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
 
     <script type="module" src="dist/pages/employer-dashboard.js"></script>
   </body>
