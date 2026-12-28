@@ -6,6 +6,7 @@ import {
   getCurrentUser,
   getJobs,
   getSavedJobIds,
+  recordJobView,
   saveApplications,
   toggleSavedJobId
 } from '../utils/storage.js';
@@ -28,6 +29,9 @@ const currentUser = getCurrentUser();
 if (currentUser) {
   if (applyName) applyName.value = currentUser.name;
   if (applyEmail) applyEmail.value = currentUser.email;
+  if (job && currentUser.role === 'candidate') {
+    recordJobView(currentUser.id, job.id);
+  }
 }
 
 if (!job && detailsContainer) {

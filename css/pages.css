@@ -344,3 +344,47 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Resume Builder & Print */
+.resume-builder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.resume-preview {
+  padding: 2rem;
+  min-height: 520px;
+}
+
+@media (max-width: 960px) {
+  .resume-builder-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  .dashboard-shell,
+  .dashboard-main {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #FFFFFF !important;
+  }
+
+  .resume-builder-grid {
+    display: block !important;
+  }
+
+  .resume-preview {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+}

@@ -1,6 +1,6 @@
 import { initNavbar } from '../components/navbar.js';
 import { escapeHtml, getEl, getQueryParam } from '../utils/dom.js';
-import { getApplications, getCompanies, getCurrentUser, getJobs, getSavedJobIds, saveApplications, toggleSavedJobId } from '../utils/storage.js';
+import { getApplications, getCompanies, getCurrentUser, getJobs, getSavedJobIds, recordJobView, saveApplications, toggleSavedJobId } from '../utils/storage.js';
 initNavbar('jobs');
 const jobId = getQueryParam('id');
 const job = getJobs().find((j) => j.id === jobId);
@@ -18,6 +18,9 @@ if (currentUser) {
         applyName.value = currentUser.name;
     if (applyEmail)
         applyEmail.value = currentUser.email;
+    if (job && currentUser.role === 'candidate') {
+        recordJobView(currentUser.id, job.id);
+    }
 }
 if (!job && detailsContainer) {
     detailsContainer.innerHTML = `

@@ -1,6 +1,7 @@
 import { initNavbar } from '../components/navbar.js';
 import { enforceRoleGuard, escapeHtml, getEl } from '../utils/dom.js';
-import { getApplications, getCurrentUser, getJobs, getSavedJobIds, toggleSavedJobId } from '../utils/storage.js';
+import { getApplications, getCandidateProfiles, getCurrentUser, getJobs, getJobViews, getSavedJobIds, toggleSavedJobId } from '../utils/storage.js';
+import { calculateProfileCompletion } from './candidate-profile.js';
 if (enforceRoleGuard('candidate')) {
     initNavbar('dashboard');
     renderCandidateDashboard();
@@ -12,6 +13,21 @@ function renderCandidateDashboard() {
     const welcomeEl = getEl('candidate-welcome');
     if (welcomeEl)
         welcomeEl.textContent = `Welcome, ${user.name}`;
+    const profile = getCandidateProfiles().find((p) => p.userId === user.id);
+    const { percentage, missing } = calculateProfileCompletion(profile ?? { fullName: user.name, email: user.email });
+    const badgeEl = getEl('dash-profile-badge');
+    const barEl = getEl('dash-profile-bar');
+    const hintEl = getEl('dash-profile-hint');
+    if (badgeEl)
+        badgeEl.textContent = `${percentage}%`;
+    if (barEl)
+        barEl.style.width = `${percentage}%`;
+    if (hintEl) {
+        hintEl.textContent =
+            missing.length === 0
+                ? 'Your profile is complete and ready for employers.'
+                : `Incomplete sections: ${missing.join(', ')}`;
+    }
     const apps = getApplications().filter((a) => a.candidateId === user.id);
     const savedIds = getSavedJobIds();
     const shortlisted = apps.filter((a) => a.status === 'Shortlisted').length;
@@ -82,4 +98,32 @@ function renderCandidateDashboard() {
             }
         });
     });
+    const recentViewsEl = getEl('recent-views-list');
+    if (recentViewsEl) {
+        const views = getJobViews().filter((v) => v.userId === user.id).slice(0, 5);
+        const allJobs = getJobs();
+        const viewedJobs = views
+            .map((v) => allJobs.find((j) => j.id === v.jobId))
+            .filter((j) => Boolean(j));
+        if (viewedJobs.length === 0) {
+            recentViewsEl.innerHTML = `
+        <div class="card" style="text-align:center; padding:2rem;">
+          <p class="text-muted">No recently viewed jobs yet. Open any job listing to see it here.</p>
+        </div>
+      `;
+        }
+        else {
+            recentViewsEl.innerHTML = viewedJobs
+                .map((job) => `
+          <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+            <div>
+              <h3 class="job-title">${escapeHtml(job.title)}</h3>
+              <p class="text-muted">${escapeHtml(job.company)} &middot; ${escapeHtml(job.location)} &middot; ${escapeHtml(job.salary)}</p>
+            </div>
+            <a href="job-details.html?id=${encodeURIComponent(job.id)}" class="btn btn-outline-navy btn-sm">View Details</a>
+          </div>
+        `)
+                .join('');
+        }
+    }
 }

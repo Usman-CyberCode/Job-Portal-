@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Candidate Profile — JobBridge</title>
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body>
+    <header class="navbar" id="main-navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand-logo">JobBridge</a>
+        <nav class="nav-links" id="nav-links"></nav>
+        <div class="nav-actions" id="nav-actions"></div>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">Menu</button>
+      </div>
+    </header>
+
+    <div class="dashboard-shell">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-heading">Candidate Menu</div>
+        <a href="candidate-dashboard.html" class="sidebar-link">Overview</a>
+        <a href="candidate-profile.html" class="sidebar-link active">Candidate Profile</a>
+        <a href="resume-builder.html" class="sidebar-link">Resume Builder</a>
+        <a href="applications.html" class="sidebar-link">My Applications</a>
+        <a href="jobs.html" class="sidebar-link">Browse Jobs</a>
+      </aside>
+
+      <main class="dashboard-main" style="max-width:860px;">
+        <div class="dashboard-header-bar">
+          <div>
+            <h1 style="font-size:1.75rem; font-weight:700; color:var(--navy);">Candidate Profile</h1>
+            <p class="text-muted">Manage your personal details, education, skills, and work experience</p>
+          </div>
+          <a href="resume-builder.html" class="btn btn-outline-navy">Open Resume Builder</a>
+        </div>
+
+        <div class="card" style="margin-bottom:1.5rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <h3 style="font-size:1rem; font-weight:600; color:var(--navy);">Profile Completion</h3>
+              <p id="profile-completion-hint" class="text-muted" style="font-size:0.86rem;"></p>
+            </div>
+            <span id="profile-completion-badge" class="badge badge-navy">0%</span>
+          </div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="profile-completion-bar" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div id="profile-alert"></div>
+          <form id="candidate-profile-form">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+              <div class="form-group">
+                <label class="form-label" for="prof-name">Full Name</label>
+                <input type="text" id="prof-name" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-email">Email Address</label>
+                <input type="email" id="prof-email" class="form-control" required />
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+              <div class="form-group">
+                <label class="form-label" for="prof-phone">Phone Number</label>
+                <input type="tel" id="prof-phone" class="form-control" placeholder="+1 (555) 000-0000" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-location">Location</label>
+                <input type="text" id="prof-location" class="form-control" placeholder="City, State or Remote" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="prof-summary">Professional Summary</label>
+              <textarea id="prof-summary" class="form-control" rows="3" placeholder="Brief overview of your background and career goals..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="prof-education">Education</label>
+              <textarea id="prof-education" class="form-control" rows="2" placeholder="Degree, University, Graduation Year"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="prof-skills">Skills (comma-separated)</label>
+              <input type="text" id="prof-skills" class="form-control" placeholder="TypeScript, HTML5, CSS3, Project Management" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="prof-experience">Work Experience</label>
+              <textarea id="prof-experience" class="form-control" rows="4" placeholder="Job Title, Company, Duration, Key Responsibilities"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Profile</button>
+          </form>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="dist/pages/candidate-profile.js"></script>
+  </body>
+</html>

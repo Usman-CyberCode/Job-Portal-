@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resume Builder — JobBridge</title>
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body>
+    <header class="navbar no-print" id="main-navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand-logo">JobBridge</a>
+        <nav class="nav-links" id="nav-links"></nav>
+        <div class="nav-actions" id="nav-actions"></div>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">Menu</button>
+      </div>
+    </header>
+
+    <div class="dashboard-shell">
+      <aside class="dashboard-sidebar no-print">
+        <div class="sidebar-heading">Candidate Menu</div>
+        <a href="candidate-dashboard.html" class="sidebar-link">Overview</a>
+        <a href="candidate-profile.html" class="sidebar-link">Candidate Profile</a>
+        <a href="resume-builder.html" class="sidebar-link active">Resume Builder</a>
+        <a href="applications.html" class="sidebar-link">My Applications</a>
+        <a href="jobs.html" class="sidebar-link">Browse Jobs</a>
+      </aside>
+
+      <main class="dashboard-main" style="max-width:1160px;">
+        <div class="dashboard-header-bar no-print">
+          <div>
+            <h1 style="font-size:1.75rem; font-weight:700; color:var(--navy);">Resume Builder</h1>
+            <p class="text-muted">Edit your resume and print or save as PDF</p>
+          </div>
+          <div style="display:flex; gap:0.75rem;">
+            <button type="button" id="load-profile-btn" class="btn btn-secondary">Load From Profile</button>
+            <button type="button" id="print-resume-btn" class="btn btn-primary">Print / Save PDF</button>
+          </div>
+        </div>
+
+        <div class="resume-builder-grid">
+          <section class="card no-print">
+            <h2 style="font-size:1.1rem; font-weight:600; color:var(--navy); margin-bottom:1rem;">Resume Content</h2>
+            <div id="resume-alert"></div>
+            <form id="resume-form">
+              <div class="form-group">
+                <label class="form-label" for="res-name">Full Name</label>
+                <input type="text" id="res-name" class="form-control" required />
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+                <div class="form-group">
+                  <label class="form-label" for="res-email">Email</label>
+                  <input type="email" id="res-email" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="res-phone">Phone</label>
+                  <input type="tel" id="res-phone" class="form-control" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="res-location">Location</label>
+                <input type="text" id="res-location" class="form-control" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="res-summary">Professional Summary</label>
+                <textarea id="res-summary" class="form-control" rows="3"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="res-experience">Work Experience</label>
+                <textarea id="res-experience" class="form-control" rows="4"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="res-education">Education</label>
+                <textarea id="res-education" class="form-control" rows="2"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="res-skills">Skills (comma-separated)</label>
+                <input type="text" id="res-skills" class="form-control" />
+              </div>
+              <button type="submit" class="btn btn-navy" style="width:100%;">Save Resume</button>
+            </form>
+          </section>
+
+          <section class="card resume-preview" id="resume-preview"></section>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="dist/pages/resume-builder.js"></script>
+  </body>
+</html>

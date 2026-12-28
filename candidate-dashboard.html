@@ -23,6 +23,8 @@
       <aside class="dashboard-sidebar">
         <div class="sidebar-heading">Candidate Menu</div>
         <a href="candidate-dashboard.html" class="sidebar-link active">Overview</a>
+        <a href="candidate-profile.html" class="sidebar-link">Candidate Profile</a>
+        <a href="resume-builder.html" class="sidebar-link">Resume Builder</a>
         <a href="applications.html" class="sidebar-link">My Applications</a>
         <a href="jobs.html" class="sidebar-link">Browse Jobs</a>
       </aside>
@@ -30,22 +32,26 @@
       <main class="dashboard-main">
         <div class="dashboard-header-bar">
           <div>
-            <h1 id="candidate-welcome" style="font-size:1.75rem; font-weight:800; color:var(--navy-deep);">Candidate Dashboard</h1>
+            <h1 id="candidate-welcome" style="font-size:1.75rem; font-weight:700; color:var(--navy);">Candidate Dashboard</h1>
             <p class="text-muted">Track your profile, applications, and saved opportunities</p>
           </div>
-          <a href="jobs.html" class="btn btn-primary">Explore Jobs</a>
+          <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+            <a href="candidate-profile.html" class="btn btn-secondary">Complete Profile</a>
+            <a href="resume-builder.html" class="btn btn-outline-navy">Build Resume</a>
+            <a href="jobs.html" class="btn btn-primary">Explore Jobs</a>
+          </div>
         </div>
 
         <div class="card" style="margin-bottom:2rem;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div>
-              <h3 style="font-size:1.05rem; font-weight:700; color:var(--navy-deep);">Profile Completion</h3>
-              <p class="text-muted" style="font-size:0.86rem;">Your profile is 85% complete — ready for employer review</p>
+              <h3 style="font-size:1.05rem; font-weight:600; color:var(--navy);">Profile Completion</h3>
+              <p id="dash-profile-hint" class="text-muted" style="font-size:0.86rem;"></p>
             </div>
-            <span class="badge badge-navy">85%</span>
+            <span id="dash-profile-badge" class="badge badge-navy">0%</span>
           </div>
           <div class="progress-bar-track">
-            <div class="progress-bar-fill" style="width:85%;"></div>
+            <div class="progress-bar-fill" id="dash-profile-bar" style="width:0%;"></div>
           </div>
         </div>
 
@@ -69,8 +75,11 @@
           </table>
         </div>
 
-        <h2 style="font-size:1.25rem; font-weight:700; color:var(--navy-deep); margin-bottom:1rem;">Saved Jobs</h2>
-        <div class="jobs-list" id="saved-jobs-list"></div>
+        <h2 style="font-size:1.25rem; font-weight:700; color:var(--navy); margin-bottom:1rem;">Saved Jobs</h2>
+        <div class="jobs-list" id="saved-jobs-list" style="margin-bottom:2.25rem;"></div>
+
+        <h2 style="font-size:1.25rem; font-weight:700; color:var(--navy); margin-bottom:1rem;">Recently Viewed Jobs</h2>
+        <div class="jobs-list" id="recent-views-list"></div>
       </main>
     </div>
 
