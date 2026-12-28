@@ -5,9 +5,14 @@ import { getJobs, getSavedJobIds, toggleSavedJobId } from '../utils/storage.js';
 initNavbar('jobs');
 const keywordInput = getEl('filter-keyword');
 const locationInput = getEl('filter-location');
+const companyInput = getEl('filter-company');
 const categorySelect = getEl('filter-category');
 const typeSelect = getEl('filter-type');
+const workModeSelect = getEl('filter-workmode');
 const experienceSelect = getEl('filter-experience');
+const minSalaryInput = getEl('filter-min-salary');
+const maxSalaryInput = getEl('filter-max-salary');
+const dateSelect = getEl('filter-date');
 const sortSelect = getEl('sort-jobs');
 const resetBtn = getEl('reset-filters-btn');
 const jobsList = getEl('jobs-list');
@@ -29,12 +34,43 @@ if (locationInput)
     locationInput.value = getQueryParam('location');
 if (categorySelect)
     categorySelect.value = getQueryParam('category');
+function parseSalaryRange(job) {
+    if (typeof job.salaryMin === 'number' && typeof job.salaryMax === 'number') {
+        return { min: job.salaryMin, max: job.salaryMax };
+    }
+    const nums = job.salary.match(/\d[\d,]*/g)?.map((n) => Number(n.replace(/,/g, ''))) ?? [0];
+    return { min: nums[0] ?? 0, max: nums[1] ?? nums[0] ?? 0 };
+}
+function getWorkMode(job) {
+    if (job.workMode)
+        return job.workMode;
+    if (job.type === 'Remote' || job.location.toLowerCase().includes('remote'))
+        return 'Remote';
+    return 'Onsite';
+}
+function matchesDateFilter(postedDate, filter) {
+    if (!filter)
+        return true;
+    const lower = postedDate.toLowerCase();
+    if (filter === 'recent') {
+        return lower.includes('just now') || lower.includes('1 day') || lower.includes('2 day') || lower.includes('3 day');
+    }
+    if (filter === 'week') {
+        return !lower.includes('month');
+    }
+    return true;
+}
 function renderJobs() {
     const keyword = (keywordInput?.value ?? '').trim().toLowerCase();
     const location = (locationInput?.value ?? '').trim().toLowerCase();
+    const company = (companyInput?.value ?? '').trim().toLowerCase();
     const category = categorySelect?.value ?? '';
     const type = typeSelect?.value ?? '';
+    const workMode = workModeSelect?.value ?? '';
     const experience = experienceSelect?.value ?? '';
+    const minSal = Number(minSalaryInput?.value || '0');
+    const maxSal = Number(maxSalaryInput?.value || '0');
+    const dateFilter = dateSelect?.value ?? '';
     const sortBy = sortSelect?.value ?? 'newest';
     let filtered = getJobs().filter((job) => {
         if (job.status !== 'Active')
@@ -44,16 +80,37 @@ function renderJobs() {
             job.company.toLowerCase().includes(keyword) ||
             job.description.toLowerCase().includes(keyword);
         const matchesLocation = !location || job.location.toLowerCase().includes(location);
+        const matchesCompany = !company || job.company.toLowerCase().includes(company);
         const matchesCategory = !category || job.category === category;
         const matchesType = !type || job.type === type;
+        const matchesWorkMode = !workMode || getWorkMode(job) === workMode;
         const matchesExp = !experience || job.experience === experience;
-        return matchesKeyword && matchesLocation && matchesCategory && matchesType && matchesExp;
+        const sal = parseSalaryRange(job);
+        const matchesMinSal = !minSal || sal.max >= minSal;
+        const matchesMaxSal = !maxSal || sal.min <= maxSal;
+        const matchesDate = matchesDateFilter(job.postedDate, dateFilter);
+        return (matchesKeyword &&
+            matchesLocation &&
+            matchesCompany &&
+            matchesCategory &&
+            matchesType &&
+            matchesWorkMode &&
+            matchesExp &&
+            matchesMinSal &&
+            matchesMaxSal &&
+            matchesDate);
     });
-    if (sortBy === 'title') {
-        filtered = [...filtered].sort((a, b) => a.title.localeCompare(b.title));
+    if (sortBy === 'oldest') {
+        filtered = [...filtered].reverse();
     }
-    else if (sortBy === 'company') {
-        filtered = [...filtered].sort((a, b) => a.company.localeCompare(b.company));
+    else if (sortBy === 'salary-desc') {
+        filtered = [...filtered].sort((a, b) => parseSalaryRange(b).max - parseSalaryRange(a).max);
+    }
+    else if (sortBy === 'salary-asc') {
+        filtered = [...filtered].sort((a, b) => parseSalaryRange(a).min - parseSalaryRange(b).min);
+    }
+    else if (sortBy === 'title') {
+        filtered = [...filtered].sort((a, b) => a.title.localeCompare(b.title));
     }
     const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
     if (currentPage > totalPages)
@@ -89,6 +146,7 @@ function renderJobs() {
         <p class="text-muted" style="font-size:0.92rem; margin-bottom:0.85rem;">${escapeHtml(job.description)}</p>
         <div class="job-meta">
           <span>${escapeHtml(job.location)}</span>
+          <span>${escapeHtml(getWorkMode(job))}</span>
           <span>${escapeHtml(job.experience)}</span>
           <span>${escapeHtml(job.salary)}</span>
           <span>${escapeHtml(job.postedDate)}</span>
@@ -123,11 +181,11 @@ function renderPagination(totalPages) {
         paginationEl.innerHTML = '';
         return;
     }
-    let html = `<button type="button" class="btn btn-secondary btn-sm" id="prev-page-btn" ${currentPage === 1 ? 'disabled' : ''}>← Prev</button>`;
+    let html = `<button type="button" class="btn btn-secondary btn-sm" id="prev-page-btn" ${currentPage === 1 ? 'disabled' : ''}>Prev</button>`;
     for (let i = 1; i <= totalPages; i++) {
         html += `<button type="button" class="btn ${i === currentPage ? 'btn-primary' : 'btn-secondary'} btn-sm page-num-btn" data-page="${i}">${i}</button>`;
     }
-    html += `<button type="button" class="btn btn-secondary btn-sm" id="next-page-btn" ${currentPage === totalPages ? 'disabled' : ''}>Next →</button>`;
+    html += `<button type="button" class="btn btn-secondary btn-sm" id="next-page-btn" ${currentPage === totalPages ? 'disabled' : ''}>Next</button>`;
     paginationEl.innerHTML = html;
     getEl('prev-page-btn')?.addEventListener('click', () => {
         if (currentPage > 1) {
@@ -148,11 +206,11 @@ function renderPagination(totalPages) {
         });
     });
 }
-[keywordInput, locationInput].forEach((el) => el?.addEventListener('input', () => {
+[keywordInput, locationInput, companyInput, minSalaryInput, maxSalaryInput].forEach((el) => el?.addEventListener('input', () => {
     currentPage = 1;
     renderJobs();
 }));
-[categorySelect, typeSelect, experienceSelect, sortSelect].forEach((el) => el?.addEventListener('change', () => {
+[categorySelect, typeSelect, workModeSelect, experienceSelect, dateSelect, sortSelect].forEach((el) => el?.addEventListener('change', () => {
     currentPage = 1;
     renderJobs();
 }));
@@ -161,12 +219,22 @@ resetBtn?.addEventListener('click', () => {
         keywordInput.value = '';
     if (locationInput)
         locationInput.value = '';
+    if (companyInput)
+        companyInput.value = '';
     if (categorySelect)
         categorySelect.value = '';
     if (typeSelect)
         typeSelect.value = '';
+    if (workModeSelect)
+        workModeSelect.value = '';
     if (experienceSelect)
         experienceSelect.value = '';
+    if (minSalaryInput)
+        minSalaryInput.value = '';
+    if (maxSalaryInput)
+        maxSalaryInput.value = '';
+    if (dateSelect)
+        dateSelect.value = '';
     if (sortSelect)
         sortSelect.value = 'newest';
     currentPage = 1;

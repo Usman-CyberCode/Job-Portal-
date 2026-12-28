@@ -1,6 +1,6 @@
 import { initNavbar } from '../components/navbar.js';
 import { escapeHtml, getEl, getQueryParam } from '../utils/dom.js';
-import { getApplications, getCompanies, getCurrentUser, getJobs, getSavedJobIds, recordJobView, saveApplications, toggleSavedJobId } from '../utils/storage.js';
+import { addApplicationSafely, addNotification, getCompanies, getCurrentUser, getJobs, getSavedJobIds, recordJobView, toggleSavedJobId } from '../utils/storage.js';
 initNavbar('jobs');
 const jobId = getQueryParam('id');
 const job = getJobs().find((j) => j.id === jobId);
@@ -123,13 +123,8 @@ applyForm?.addEventListener('submit', (e) => {
         applyAlert.innerHTML = `<div class="alert alert-danger">Please <a href="login.html" style="text-decoration:underline; font-weight:700;">sign in</a> as a candidate to apply.</div>`;
         return;
     }
-    const apps = getApplications();
-    const alreadyApplied = apps.some((a) => a.jobId === job.id && a.candidateId === currentUser.id);
-    if (alreadyApplied) {
-        applyAlert.innerHTML = `<div class="alert alert-danger">You have already applied for this position.</div>`;
-        return;
-    }
-    apps.unshift({
+    const today = new Date().toISOString().split('T')[0];
+    const added = addApplicationSafely({
         id: `app-${Date.now()}`,
         jobId: job.id,
         jobTitle: job.title,
@@ -138,10 +133,18 @@ applyForm?.addEventListener('submit', (e) => {
         candidateName: applyName?.value.trim() || currentUser.name,
         candidateEmail: applyEmail?.value.trim() || currentUser.email,
         coverLetter: applyCover?.value.trim() || '',
-        appliedDate: new Date().toISOString().split('T')[0],
-        status: 'Pending'
+        appliedDate: today,
+        status: 'Applied',
+        statusHistory: [{ status: 'Applied', date: today, note: 'Application submitted' }]
     });
-    saveApplications(apps);
-    applyAlert.innerHTML = `<div class="alert alert-success">Application submitted successfully! Track it in your <a href="applications.html" style="text-decoration:underline; font-weight:700;">Applications</a> page.</div>`;
+    if (!added) {
+        applyAlert.innerHTML = `<div class="alert alert-danger">You have already applied for this position.</div>`;
+        return;
+    }
+    if (job.employerId) {
+        addNotification(job.employerId, 'New Job Application', `${applyName?.value.trim() || currentUser.name} applied for ${job.title}.`);
+    }
+    addNotification(currentUser.id, 'Application Submitted', `Your application for ${job.title} at ${job.company} was submitted.`);
+    applyAlert.innerHTML = `<div class="alert alert-success">Application submitted successfully. Track it in your <a href="applications.html" style="text-decoration:underline; font-weight:700;">Applications</a> page.</div>`;
     applyForm.reset();
 });

@@ -2,6 +2,7 @@ import { initNavbar } from '../components/navbar.js';
 import { ApplicationStatus } from '../types/models.js';
 import { enforceRoleGuard, escapeHtml, getEl } from '../utils/dom.js';
 import {
+  addNotification,
   getApplications,
   getCurrentUser,
   getJobs,
@@ -92,10 +93,12 @@ function renderEmployerDashboard(): void {
         <td><span class="badge badge-navy">${escapeHtml(app.status)}</span></td>
         <td>
           <select class="form-control status-select" data-id="${escapeHtml(app.id)}" style="width:auto; padding:0.35rem 0.6rem;">
-            <option value="Pending" ${app.status === 'Pending' ? 'selected' : ''}>Pending</option>
-            <option value="Reviewed" ${app.status === 'Reviewed' ? 'selected' : ''}>Reviewed</option>
+            <option value="Applied" ${app.status === 'Applied' || app.status === 'Pending' ? 'selected' : ''}>Applied</option>
+            <option value="Under Review" ${app.status === 'Under Review' || app.status === 'Reviewed' ? 'selected' : ''}>Under Review</option>
             <option value="Shortlisted" ${app.status === 'Shortlisted' ? 'selected' : ''}>Shortlisted</option>
+            <option value="Interview Scheduled" ${app.status === 'Interview Scheduled' ? 'selected' : ''}>Interview Scheduled</option>
             <option value="Rejected" ${app.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
+            <option value="Hired" ${app.status === 'Hired' ? 'selected' : ''}>Hired</option>
           </select>
         </td>
       </tr>
@@ -105,9 +108,19 @@ function renderEmployerDashboard(): void {
 
     appsTbody.querySelectorAll<HTMLSelectElement>('.status-select').forEach((select) => {
       select.addEventListener('change', () => {
-        const apps = getApplications().map((a) =>
-          a.id === select.dataset.id ? { ...a, status: select.value as ApplicationStatus } : a
-        );
+        const nextStatus = select.value as ApplicationStatus;
+        const today = new Date().toISOString().split('T')[0];
+        const apps = getApplications().map((a) => {
+          if (a.id !== select.dataset.id || !myJobIds.has(a.jobId)) return a;
+          const history = a.statusHistory ? [...a.statusHistory] : [{ status: a.status, date: a.appliedDate }];
+          history.push({ status: nextStatus, date: today });
+          addNotification(
+            a.candidateId,
+            'Application Status Updated',
+            `Your application for ${a.jobTitle} at ${a.company} is now ${nextStatus}.`
+          );
+          return { ...a, status: nextStatus, statusHistory: history };
+        });
         saveApplications(apps);
         renderEmployerDashboard();
       });

@@ -44,6 +44,11 @@
         </div>
 
         <div class="form-group">
+          <label class="form-label" for="filter-company">Company</label>
+          <input type="text" id="filter-company" class="form-control" placeholder="Company name" />
+        </div>
+
+        <div class="form-group">
           <label class="form-label" for="filter-category">Category</label>
           <select id="filter-category" class="form-control">
             <option value="">All Categories</option>
@@ -51,7 +56,7 @@
         </div>
 
         <div class="form-group">
-          <label class="form-label" for="filter-type">Job Type</label>
+          <label class="form-label" for="filter-type">Employment Type</label>
           <select id="filter-type" class="form-control">
             <option value="">All Types</option>
             <option value="Full-time">Full-time</option>
@@ -62,7 +67,17 @@
           </select>
         </div>
 
-        <div class="form-group" style="margin-bottom:0;">
+        <div class="form-group">
+          <label class="form-label" for="filter-workmode">Work Mode</label>
+          <select id="filter-workmode" class="form-control">
+            <option value="">All Work Modes</option>
+            <option value="Remote">Remote</option>
+            <option value="Hybrid">Hybrid</option>
+            <option value="Onsite">Onsite</option>
+          </select>
+        </div>
+
+        <div class="form-group">
           <label class="form-label" for="filter-experience">Experience Level</label>
           <select id="filter-experience" class="form-control">
             <option value="">All Levels</option>
@@ -70,6 +85,26 @@
             <option value="Mid-Level">Mid-Level</option>
             <option value="Senior">Senior</option>
             <option value="Lead">Lead</option>
+          </select>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.5rem;">
+          <div class="form-group">
+            <label class="form-label" for="filter-min-salary">Min Salary ($)</label>
+            <input type="number" id="filter-min-salary" class="form-control" placeholder="e.g. 80000" min="0" step="5000" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="filter-max-salary">Max Salary ($)</label>
+            <input type="number" id="filter-max-salary" class="form-control" placeholder="e.g. 180000" min="0" step="5000" />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="filter-date">Date Posted</label>
+          <select id="filter-date" class="form-control">
+            <option value="">Any Time</option>
+            <option value="recent">Last 3 Days</option>
+            <option value="week">Last 7 Days</option>
           </select>
         </div>
       </aside>
@@ -81,8 +116,10 @@
             <label for="sort-jobs" class="text-muted" style="font-size:0.88rem; font-weight:600;">Sort by:</label>
             <select id="sort-jobs" class="form-control" style="width:auto; padding:0.45rem 0.8rem;">
               <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="salary-desc">Salary: Highest to Lowest</option>
+              <option value="salary-asc">Salary: Lowest to Highest</option>
               <option value="title">Title (A–Z)</option>
-              <option value="company">Company (A–Z)</option>
             </select>
           </div>
         </div>
