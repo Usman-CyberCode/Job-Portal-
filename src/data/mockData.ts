@@ -1,4 +1,14 @@
-import { Category, Company, Job, User, Application } from '../types/models.js';
+import {
+  Application,
+  CandidateProfile,
+  Category,
+  Company,
+  CompanyVerification,
+  EmployerProfile,
+  Job,
+  Notification,
+  User
+} from '../types/models.js';
 
 export const INITIAL_CATEGORIES: Category[] = [
   { id: 'cat-1', name: 'Software Engineering', icon: '💻', jobCount: 142 },
@@ -252,6 +262,63 @@ export const INITIAL_USERS: User[] = [
     role: 'admin',
     createdAt: '2026-01-01',
     status: 'Active'
+  }
+];
+
+export const INITIAL_CANDIDATE_PROFILES: CandidateProfile[] = [
+  {
+    userId: 'usr-cand-1',
+    fullName: 'Alex Morgan',
+    email: 'candidate@jobbridge.com',
+    phone: '+1 (555) 234-5678',
+    location: 'San Francisco, CA',
+    education: 'B.S. in Computer Science, State University',
+    skills: ['TypeScript', 'HTML5', 'CSS3', 'UI Architecture'],
+    experience: '4 years as Frontend Developer',
+    summary: 'Frontend engineer focused on clean, accessible web applications.',
+    updatedAt: '2026-12-20'
+  }
+];
+
+export const INITIAL_EMPLOYER_PROFILES: EmployerProfile[] = [
+  {
+    userId: 'usr-emp-1',
+    companyId: 'comp-1',
+    companyName: 'Northstar Systems',
+    contactEmail: 'employer@jobbridge.com',
+    contactPhone: '+1 (555) 987-6543',
+    updatedAt: '2026-12-15'
+  }
+];
+
+export const INITIAL_NOTIFICATIONS: Notification[] = [
+  {
+    id: 'notif-1',
+    userId: 'usr-cand-1',
+    title: 'Application Shortlisted',
+    message: 'Your application for Senior Frontend Engineer at Northstar Systems was shortlisted.',
+    read: false,
+    createdAt: '2026-12-22'
+  },
+  {
+    id: 'notif-2',
+    userId: 'usr-emp-1',
+    title: 'New Application Received',
+    message: 'Alex Morgan applied for Senior Frontend Engineer.',
+    read: false,
+    createdAt: '2026-12-20'
+  }
+];
+
+export const INITIAL_VERIFICATIONS: CompanyVerification[] = [
+  {
+    id: 'ver-1',
+    companyId: 'comp-1',
+    companyName: 'Northstar Systems',
+    employerId: 'usr-emp-1',
+    registrationNumber: 'REG-NS-2026',
+    status: 'Verified',
+    submittedAt: '2026-12-01'
   }
 ];
 

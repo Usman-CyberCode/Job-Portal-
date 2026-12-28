@@ -1,11 +1,19 @@
-import { INITIAL_APPLICATIONS, INITIAL_COMPANIES, INITIAL_JOBS, INITIAL_USERS } from '../data/mockData.js';
+import { INITIAL_APPLICATIONS, INITIAL_CANDIDATE_PROFILES, INITIAL_COMPANIES, INITIAL_EMPLOYER_PROFILES, INITIAL_JOBS, INITIAL_NOTIFICATIONS, INITIAL_USERS, INITIAL_VERIFICATIONS } from '../data/mockData.js';
 const KEYS = {
     JOBS: 'jobbridge_jobs',
     USERS: 'jobbridge_users',
     COMPANIES: 'jobbridge_companies',
     APPLICATIONS: 'jobbridge_applications',
     SAVED_JOBS: 'jobbridge_saved_jobs',
-    CURRENT_USER: 'jobbridge_current_user'
+    CURRENT_USER: 'jobbridge_current_user',
+    CANDIDATE_PROFILES: 'jobbridge_candidate_profiles',
+    EMPLOYER_PROFILES: 'jobbridge_employer_profiles',
+    RESUMES: 'jobbridge_resumes',
+    INTERVIEWS: 'jobbridge_interviews',
+    NOTIFICATIONS: 'jobbridge_notifications',
+    JOB_REPORTS: 'jobbridge_job_reports',
+    VERIFICATIONS: 'jobbridge_verifications',
+    JOB_VIEWS: 'jobbridge_job_views'
 };
 function readStore(key, fallback) {
     const raw = localStorage.getItem(key);
@@ -24,7 +32,20 @@ function writeStore(key, data) {
     localStorage.setItem(key, JSON.stringify(data));
 }
 export function getJobs() {
-    return readStore(KEYS.JOBS, INITIAL_JOBS);
+    const jobs = readStore(KEYS.JOBS, INITIAL_JOBS);
+    const today = new Date().toISOString().split('T')[0];
+    let changed = false;
+    const updated = jobs.map((job) => {
+        if (job.status === 'Active' && job.expiryDate && job.expiryDate < today) {
+            changed = true;
+            return { ...job, status: 'Closed' };
+        }
+        return job;
+    });
+    if (changed) {
+        writeStore(KEYS.JOBS, updated);
+    }
+    return updated;
 }
 export function saveJobs(jobs) {
     writeStore(KEYS.JOBS, jobs);
@@ -46,6 +67,15 @@ export function getApplications() {
 }
 export function saveApplications(apps) {
     writeStore(KEYS.APPLICATIONS, apps);
+}
+export function addApplicationSafely(app) {
+    const apps = getApplications();
+    const exists = apps.some((a) => a.jobId === app.jobId && a.candidateId === app.candidateId);
+    if (exists)
+        return false;
+    apps.unshift(app);
+    saveApplications(apps);
+    return true;
 }
 export function getSavedJobIds() {
     return readStore(KEYS.SAVED_JOBS, []);
@@ -75,4 +105,71 @@ export function setCurrentUser(user) {
     else {
         localStorage.removeItem(KEYS.CURRENT_USER);
     }
+}
+export function getCandidateProfiles() {
+    return readStore(KEYS.CANDIDATE_PROFILES, INITIAL_CANDIDATE_PROFILES);
+}
+export function saveCandidateProfiles(profiles) {
+    writeStore(KEYS.CANDIDATE_PROFILES, profiles);
+}
+export function getEmployerProfiles() {
+    return readStore(KEYS.EMPLOYER_PROFILES, INITIAL_EMPLOYER_PROFILES);
+}
+export function saveEmployerProfiles(profiles) {
+    writeStore(KEYS.EMPLOYER_PROFILES, profiles);
+}
+export function getResumes() {
+    return readStore(KEYS.RESUMES, []);
+}
+export function saveResumes(resumes) {
+    writeStore(KEYS.RESUMES, resumes);
+}
+export function getInterviews() {
+    return readStore(KEYS.INTERVIEWS, []);
+}
+export function saveInterviews(interviews) {
+    writeStore(KEYS.INTERVIEWS, interviews);
+}
+export function getNotifications() {
+    return readStore(KEYS.NOTIFICATIONS, INITIAL_NOTIFICATIONS);
+}
+export function saveNotifications(notifications) {
+    writeStore(KEYS.NOTIFICATIONS, notifications);
+}
+export function addNotification(userId, title, message) {
+    const notifications = getNotifications();
+    notifications.unshift({
+        id: `notif-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        userId,
+        title,
+        message,
+        read: false,
+        createdAt: new Date().toISOString().split('T')[0]
+    });
+    saveNotifications(notifications);
+}
+export function getJobReports() {
+    return readStore(KEYS.JOB_REPORTS, []);
+}
+export function saveJobReports(reports) {
+    writeStore(KEYS.JOB_REPORTS, reports);
+}
+export function getVerifications() {
+    return readStore(KEYS.VERIFICATIONS, INITIAL_VERIFICATIONS);
+}
+export function saveVerifications(verifications) {
+    writeStore(KEYS.VERIFICATIONS, verifications);
+}
+export function getJobViews() {
+    return readStore(KEYS.JOB_VIEWS, []);
+}
+export function recordJobView(userId, jobId) {
+    const views = getJobViews().filter((v) => !(v.userId === userId && v.jobId === jobId));
+    views.unshift({
+        id: `view-${Date.now()}`,
+        userId,
+        jobId,
+        viewedAt: new Date().toISOString().split('T')[0]
+    });
+    writeStore(KEYS.JOB_VIEWS, views.slice(0, 20));
 }
