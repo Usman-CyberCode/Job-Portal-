@@ -23,6 +23,7 @@
       <aside class="dashboard-sidebar">
         <div class="sidebar-heading">Employer Menu</div>
         <a href="employer-dashboard.html" class="sidebar-link active">Overview</a>
+        <a href="employer-company.html" class="sidebar-link">Company Profile</a>
         <a href="post-job.html" class="sidebar-link">Post a Job</a>
         <a href="jobs.html" class="sidebar-link">View Public Board</a>
       </aside>
@@ -38,14 +39,15 @@
 
         <div class="stats-grid" id="employer-stats"></div>
 
-        <h2 style="font-size:1.25rem; font-weight:700; color:var(--navy-deep); margin-bottom:1rem;">Active Job Listings</h2>
+        <h2 style="font-size:1.25rem; font-weight:700; color:var(--navy); margin-bottom:1rem;">Active &amp; Closed Job Listings</h2>
         <div class="table-wrapper" style="margin-bottom:2.5rem;">
           <table class="data-table">
             <thead>
               <tr>
                 <th>Job Title</th>
                 <th>Location</th>
-                <th>Type</th>
+                <th>Applications</th>
+                <th>Expiry Date</th>
                 <th>Status</th>
                 <th>Actions</th>
               </tr>
@@ -54,8 +56,21 @@
           </table>
         </div>
 
-        <h2 style="font-size:1.25rem; font-weight:700; color:var(--navy-deep); margin-bottom:1rem;">Recent Applicants</h2>
-        <div class="table-wrapper">
+        <h2 style="font-size:1.25rem; font-weight:700; color:var(--navy); margin-bottom:1rem;">Applicant Management</h2>
+        <div class="card" style="margin-bottom:1rem; display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.75rem;">
+          <input type="text" id="app-filter-name" class="form-control" placeholder="Filter by applicant name" />
+          <select id="app-filter-job" class="form-control"><option value="">All Job Positions</option></select>
+          <select id="app-filter-status" class="form-control">
+            <option value="">All Statuses</option>
+            <option value="Applied">Applied</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Shortlisted">Shortlisted</option>
+            <option value="Interview Scheduled">Interview Scheduled</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Hired">Hired</option>
+          </select>
+        </div>
+        <div class="table-wrapper" style="margin-bottom:1.5rem;">
           <table class="data-table">
             <thead>
               <tr>
@@ -64,11 +79,13 @@
                 <th>Applied Date</th>
                 <th>Status</th>
                 <th>Update Status</th>
+                <th>Profile</th>
               </tr>
             </thead>
             <tbody id="employer-apps-tbody"></tbody>
           </table>
         </div>
+        <div id="applicant-detail-panel"></div>
       </main>
     </div>
 

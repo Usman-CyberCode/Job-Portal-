@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Company Profile Management — JobBridge</title>
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body>
+    <header class="navbar" id="main-navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand-logo">JobBridge</a>
+        <nav class="nav-links" id="nav-links"></nav>
+        <div class="nav-actions" id="nav-actions"></div>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">Menu</button>
+      </div>
+    </header>
+
+    <div class="dashboard-shell">
+      <aside class="dashboard-sidebar">
+        <div class="sidebar-heading">Employer Menu</div>
+        <a href="employer-dashboard.html" class="sidebar-link">Overview</a>
+        <a href="employer-company.html" class="sidebar-link active">Company Profile</a>
+        <a href="post-job.html" class="sidebar-link">Post a Job</a>
+        <a href="jobs.html" class="sidebar-link">View Public Board</a>
+      </aside>
+
+      <main class="dashboard-main" style="max-width:860px;">
+        <div class="dashboard-header-bar">
+          <div>
+            <h1 style="font-size:1.75rem; font-weight:700; color:var(--navy);">Company Profile</h1>
+            <p class="text-muted">Manage your organization's public profile on JobBridge</p>
+          </div>
+          <a href="#" id="view-public-company-link" class="btn btn-outline-navy">View Public Profile</a>
+        </div>
+
+        <div class="card">
+          <div id="company-alert"></div>
+          <form id="employer-company-form">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+              <div class="form-group">
+                <label class="form-label" for="comp-name">Company Name</label>
+                <input type="text" id="comp-name" class="form-control" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="comp-industry">Industry</label>
+                <input type="text" id="comp-industry" class="form-control" placeholder="e.g. Cloud & Infrastructure" required />
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+              <div class="form-group">
+                <label class="form-label" for="comp-location">Location</label>
+                <input type="text" id="comp-location" class="form-control" placeholder="San Francisco, CA" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="comp-size">Company Size</label>
+                <input type="text" id="comp-size" class="form-control" placeholder="e.g. 50-200 employees" required />
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem;">
+              <div class="form-group">
+                <label class="form-label" for="comp-founded">Founded Year</label>
+                <input type="text" id="comp-founded" class="form-control" placeholder="e.g. 2019" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="comp-website">Website</label>
+                <input type="url" id="comp-website" class="form-control" placeholder="https://company.com" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="comp-email">Contact Email</label>
+                <input type="email" id="comp-email" class="form-control" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="comp-logo-url">Company Logo URL (optional)</label>
+              <input type="url" id="comp-logo-url" class="form-control" placeholder="https://..." />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="comp-description">Company Description</label>
+              <textarea id="comp-description" class="form-control" rows="4" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Save Company Profile</button>
+          </form>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="dist/pages/employer-company.js"></script>
+  </body>
+</html>

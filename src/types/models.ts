@@ -59,6 +59,10 @@ export interface Company {
   location: string;
   website?: string;
   size: string;
+  foundedYear?: string;
+  contactEmail?: string;
+  logoUrl?: string;
+  employerId?: string;
   openPositions: number;
   logoInitials: string;
   description: string;

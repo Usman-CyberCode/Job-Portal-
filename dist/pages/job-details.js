@@ -89,7 +89,7 @@ else if (job && detailsContainer) {
         companyInfoContainer.innerHTML = `
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
-          <h3 style="font-size:1.15rem; font-weight:700; color:var(--navy-deep);">About ${escapeHtml(job.company)}</h3>
+          <h3 style="font-size:1.15rem; font-weight:700; color:var(--navy);">About <a href="company-profile.html?name=${encodeURIComponent(job.company)}" style="color:var(--blue); text-decoration:underline;">${escapeHtml(job.company)}</a></h3>
           ${company?.verified ? '<span class="badge badge-success">Verified Employer</span>' : ''}
         </div>
         <p class="text-muted" style="margin-bottom:0.85rem;">${escapeHtml(company?.description ?? 'Leading organization hiring top talent on JobBridge.')}</p>
