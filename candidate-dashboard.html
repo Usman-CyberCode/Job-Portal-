@@ -12,13 +12,10 @@
   <body>
     <header class="navbar" id="main-navbar">
       <div class="container navbar-inner">
-        <a href="index.html" class="brand-logo">
-          <span class="brand-icon">JB</span>
-          <span>JobBridge</span>
-        </a>
+        <a href="index.html" class="brand-logo">JobBridge</a>
         <nav class="nav-links" id="nav-links"></nav>
         <div class="nav-actions" id="nav-actions"></div>
-        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">☰</button>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">Menu</button>
       </div>
     </header>
 
@@ -53,6 +50,24 @@
         </div>
 
         <div class="stats-grid" id="candidate-stats"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <h2 style="font-size:1.25rem; font-weight:700; color:var(--navy-deep);">Recent Applications</h2>
+          <a href="applications.html" class="btn btn-outline-navy btn-sm">View All →</a>
+        </div>
+        <div class="table-wrapper" style="margin-bottom:2.25rem;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Job Title</th>
+                <th>Company</th>
+                <th>Applied Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recent-apps-tbody"></tbody>
+          </table>
+        </div>
 
         <h2 style="font-size:1.25rem; font-weight:700; color:var(--navy-deep); margin-bottom:1rem;">Saved Jobs</h2>
         <div class="jobs-list" id="saved-jobs-list"></div>

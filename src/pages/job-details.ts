@@ -40,23 +40,23 @@ if (!job && detailsContainer) {
   `;
 } else if (job && detailsContainer) {
   detailsContainer.innerHTML = `
-    <div class="card animate-fade-in">
+    <div class="card">
       <div class="job-card-header">
-        <div style="display:flex; gap:1rem; align-items:center;">
-          <div class="company-avatar" style="width:60px; height:60px; font-size:1.25rem;">${escapeHtml(job.companyLogo)}</div>
-          <div>
-            <h1 style="font-size:1.75rem; font-weight:800; color:var(--navy-deep);">${escapeHtml(job.title)}</h1>
-            <p class="job-company">${escapeHtml(job.company)} • ${escapeHtml(job.location)}</p>
-          </div>
+        <div>
+          <h1 style="font-size:1.65rem; font-weight:700; color:var(--navy);">${escapeHtml(job.title)}</h1>
+          <p class="job-company">${escapeHtml(job.company)} &middot; ${escapeHtml(job.location)}</p>
         </div>
-        <span class="badge badge-navy">${escapeHtml(job.type)}</span>
+        <div style="display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+          <span class="badge badge-navy">${escapeHtml(job.type)}</span>
+          <a href="#apply-card" class="btn btn-primary btn-sm" id="header-apply-btn">Apply Now</a>
+        </div>
       </div>
 
-      <div class="job-meta" style="padding:1rem 0; border-top:1px solid var(--bg-subtle); border-bottom:1px solid var(--bg-subtle);">
-        <span>💼 ${escapeHtml(job.experience)}</span>
-        <span>💰 ${escapeHtml(job.salary)}</span>
-        <span>📂 ${escapeHtml(job.category)}</span>
-        <span>🕒 Posted ${escapeHtml(job.postedDate)}</span>
+      <div class="job-meta" style="padding:1rem 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+        <span>Experience: ${escapeHtml(job.experience)}</span>
+        <span>Salary: ${escapeHtml(job.salary)}</span>
+        <span>Category: ${escapeHtml(job.category)}</span>
+        <span>Posted ${escapeHtml(job.postedDate)}</span>
       </div>
 
       <div style="margin-top:1.5rem;">
@@ -77,8 +77,21 @@ if (!job && detailsContainer) {
           ${job.requirements.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
         </ul>
       </div>
+
+      <div style="margin-top:1.5rem;">
+        <h3 style="font-size:1.15rem; font-weight:700; color:var(--navy-deep); margin-bottom:0.6rem;">Benefits &amp; Perks</h3>
+        <ul class="details-list">
+          <li>Competitive compensation (${escapeHtml(job.salary)}) and performance bonuses</li>
+          <li>Comprehensive health, dental, and vision coverage</li>
+          <li>Flexible working hours and professional development stipend</li>
+        </ul>
+      </div>
     </div>
   `;
+
+  getEl<HTMLAnchorElement>('header-apply-btn')?.addEventListener('click', () => {
+    applyName?.focus();
+  });
 
   const company = getCompanies().find((c) => c.name === job.company);
   if (companyInfoContainer) {
@@ -90,9 +103,9 @@ if (!job && detailsContainer) {
         </div>
         <p class="text-muted" style="margin-bottom:0.85rem;">${escapeHtml(company?.description ?? 'Leading organization hiring top talent on JobBridge.')}</p>
         <div class="job-meta" style="margin:0;">
-          <span>🏢 ${escapeHtml(company?.industry ?? job.category)}</span>
-          <span>👥 ${escapeHtml(company?.size ?? '50-200 employees')}</span>
-          <span>📍 ${escapeHtml(company?.location ?? job.location)}</span>
+          <span>Industry: ${escapeHtml(company?.industry ?? job.category)}</span>
+          <span>Size: ${escapeHtml(company?.size ?? '50-200 employees')}</span>
+          <span>Location: ${escapeHtml(company?.location ?? job.location)}</span>
         </div>
       </div>
     `;
@@ -102,7 +115,7 @@ if (!job && detailsContainer) {
 function updateSaveButton(): void {
   if (!saveJobBtn || !job) return;
   const isSaved = getSavedJobIds().includes(job.id);
-  saveJobBtn.textContent = isSaved ? 'Saved ✓' : 'Save Job';
+  saveJobBtn.textContent = isSaved ? 'Saved' : 'Save Job';
 }
 
 updateSaveButton();

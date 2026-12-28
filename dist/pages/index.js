@@ -1,7 +1,7 @@
 import { initNavbar } from '../components/navbar.js';
 import { INITIAL_CATEGORIES } from '../data/mockData.js';
 import { escapeHtml, getEl } from '../utils/dom.js';
-import { getCompanies, getJobs } from '../utils/storage.js';
+import { getCompanies, getJobs, getSavedJobIds, toggleSavedJobId } from '../utils/storage.js';
 initNavbar('home');
 const searchForm = getEl('hero-search-form');
 const keywordInput = getEl('hero-keyword');
@@ -26,33 +26,43 @@ if (featuredGrid) {
         .map((job) => `
       <article class="card card-hover">
         <div class="job-card-header">
-          <div style="display:flex; gap:0.85rem; align-items:center;">
-            <div class="company-avatar">${escapeHtml(job.companyLogo)}</div>
-            <div>
-              <h3 class="job-title">${escapeHtml(job.title)}</h3>
-              <p class="job-company">${escapeHtml(job.company)}</p>
-            </div>
+          <div>
+            <h3 class="job-title">${escapeHtml(job.title)}</h3>
+            <p class="job-company">${escapeHtml(job.company)}</p>
           </div>
           <span class="badge badge-navy">${escapeHtml(job.type)}</span>
         </div>
         <div class="job-meta">
-          <span>📍 ${escapeHtml(job.location)}</span>
-          <span>💼 ${escapeHtml(job.experience)}</span>
-          <span>💰 ${escapeHtml(job.salary)}</span>
+          <span>${escapeHtml(job.location)}</span>
+          <span>${escapeHtml(job.experience)}</span>
+          <span>${escapeHtml(job.salary)}</span>
         </div>
         <div class="job-card-footer">
           <span class="text-muted" style="font-size:0.82rem;">${escapeHtml(job.postedDate)}</span>
-          <a href="job-details.html?id=${encodeURIComponent(job.id)}" class="btn btn-outline-navy btn-sm">View Details</a>
+          <div style="display:flex; gap:0.5rem;">
+            <button type="button" class="btn btn-secondary btn-sm save-card-btn" data-id="${escapeHtml(job.id)}">
+              ${getSavedJobIds().includes(job.id) ? 'Saved' : 'Save'}
+            </button>
+            <a href="job-details.html?id=${encodeURIComponent(job.id)}" class="btn btn-outline-navy btn-sm">View Details</a>
+          </div>
         </div>
       </article>
     `)
         .join('');
+    featuredGrid.querySelectorAll('.save-card-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            if (!id)
+                return;
+            const saved = toggleSavedJobId(id);
+            btn.textContent = saved ? 'Saved' : 'Save';
+        });
+    });
 }
 const categoriesGrid = getEl('categories-grid');
 if (categoriesGrid) {
     categoriesGrid.innerHTML = INITIAL_CATEGORIES.map((cat) => `
     <a href="jobs.html?category=${encodeURIComponent(cat.name)}" class="category-card">
-      <span class="category-icon">${cat.icon}</span>
       <span class="category-name">${escapeHtml(cat.name)}</span>
       <span class="category-count">${cat.jobCount} open positions</span>
     </a>
@@ -64,12 +74,9 @@ if (companiesGrid) {
     companiesGrid.innerHTML = companies
         .map((comp) => `
       <div class="card card-hover">
-        <div style="display:flex; align-items:center; gap:0.85rem; margin-bottom:0.85rem;">
-          <div class="company-avatar">${escapeHtml(comp.logoInitials)}</div>
-          <div>
-            <h3 class="job-title" style="font-size:1.05rem;">${escapeHtml(comp.name)}</h3>
-            <p class="text-muted" style="font-size:0.85rem;">${escapeHtml(comp.industry)}</p>
-          </div>
+        <div style="margin-bottom:0.75rem;">
+          <h3 class="job-title" style="font-size:1.05rem;">${escapeHtml(comp.name)}</h3>
+          <p class="text-muted" style="font-size:0.85rem;">${escapeHtml(comp.industry)}</p>
         </div>
         <p class="text-muted" style="font-size:0.88rem; margin-bottom:1rem;">${escapeHtml(comp.description)}</p>
         <div class="job-card-footer">

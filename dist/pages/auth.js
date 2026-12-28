@@ -22,6 +22,19 @@ regRole?.addEventListener('change', () => {
         regCompanyGroup.classList.add('hidden');
     }
 });
+function setupPasswordToggle(btnId, inputId) {
+    const btn = getEl(btnId);
+    const input = getEl(inputId);
+    btn?.addEventListener('click', () => {
+        if (!input)
+            return;
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+        btn.textContent = isHidden ? 'Hide' : 'Show';
+    });
+}
+setupPasswordToggle('toggle-login-pw', 'login-password');
+setupPasswordToggle('toggle-reg-pw', 'reg-password');
 loginForm?.addEventListener('submit', (e) => {
     e.preventDefault();
     const email = getEl('login-email')?.value.trim().toLowerCase() ?? '';

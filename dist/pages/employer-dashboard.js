@@ -35,12 +35,24 @@ function renderEmployerDashboard() {
         <td>${escapeHtml(job.location)}</td>
         <td><span class="badge badge-navy">${escapeHtml(job.type)}</span></td>
         <td><span class="badge ${job.status === 'Active' ? 'badge-success' : 'badge-gray'}">${escapeHtml(job.status)}</span></td>
-        <td>
+        <td style="display:flex; gap:0.5rem;">
+          <button type="button" class="btn btn-secondary btn-sm toggle-job-btn" data-id="${escapeHtml(job.id)}">
+            ${job.status === 'Active' ? 'Close' : 'Reopen'}
+          </button>
           <button type="button" class="btn btn-danger btn-sm delete-job-btn" data-id="${escapeHtml(job.id)}">Delete</button>
         </td>
       </tr>
     `)
             .join('');
+        jobsTbody.querySelectorAll('.toggle-job-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const updated = getJobs().map((j) => j.id === btn.dataset.id
+                    ? { ...j, status: j.status === 'Active' ? 'Closed' : 'Active' }
+                    : j);
+                saveJobs(updated);
+                renderEmployerDashboard();
+            });
+        });
         jobsTbody.querySelectorAll('.delete-job-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
                 const updated = getJobs().filter((j) => j.id !== btn.dataset.id);

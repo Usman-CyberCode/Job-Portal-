@@ -24,6 +24,30 @@ function renderCandidateDashboard() {
       <div class="stat-card"><div class="stat-label">Profile Status</div><div class="stat-value" style="font-size:1.25rem; color:var(--success-text);">Active</div></div>
     `;
     }
+    const recentTbody = getEl('recent-apps-tbody');
+    if (recentTbody) {
+        const recent = apps.slice(0, 4);
+        recentTbody.innerHTML =
+            recent.length === 0
+                ? `<tr><td colspan="4" class="text-muted" style="text-align:center; padding:1.5rem;">No applications submitted yet.</td></tr>`
+                : recent
+                    .map((app) => {
+                    const badgeClass = app.status === 'Shortlisted'
+                        ? 'badge-success'
+                        : app.status === 'Rejected'
+                            ? 'badge-danger'
+                            : 'badge-warning';
+                    return `
+                <tr>
+                  <td><a href="job-details.html?id=${encodeURIComponent(app.jobId)}" style="font-weight:600; color:var(--primary-blue);">${escapeHtml(app.jobTitle)}</a></td>
+                  <td>${escapeHtml(app.company)}</td>
+                  <td>${escapeHtml(app.appliedDate)}</td>
+                  <td><span class="badge ${badgeClass}">${escapeHtml(app.status)}</span></td>
+                </tr>
+              `;
+                })
+                    .join('');
+    }
     const savedListEl = getEl('saved-jobs-list');
     if (!savedListEl)
         return;

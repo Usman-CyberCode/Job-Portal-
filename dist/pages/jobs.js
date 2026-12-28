@@ -1,7 +1,7 @@
 import { initNavbar } from '../components/navbar.js';
 import { INITIAL_CATEGORIES } from '../data/mockData.js';
 import { escapeHtml, getEl, getQueryParam } from '../utils/dom.js';
-import { getJobs } from '../utils/storage.js';
+import { getJobs, getSavedJobIds, toggleSavedJobId } from '../utils/storage.js';
 initNavbar('jobs');
 const keywordInput = getEl('filter-keyword');
 const locationInput = getEl('filter-location');
@@ -78,31 +78,42 @@ function renderJobs() {
     }
     jobsList.innerHTML = pageItems
         .map((job) => `
-      <article class="card card-hover animate-fade-in">
+      <article class="card card-hover">
         <div class="job-card-header">
-          <div style="display:flex; gap:1rem; align-items:center;">
-            <div class="company-avatar">${escapeHtml(job.companyLogo)}</div>
-            <div>
-              <h3 class="job-title">${escapeHtml(job.title)}</h3>
-              <p class="job-company">${escapeHtml(job.company)} • ${escapeHtml(job.category)}</p>
-            </div>
+          <div>
+            <h3 class="job-title">${escapeHtml(job.title)}</h3>
+            <p class="job-company">${escapeHtml(job.company)} &middot; ${escapeHtml(job.category)}</p>
           </div>
           <span class="badge badge-navy">${escapeHtml(job.type)}</span>
         </div>
         <p class="text-muted" style="font-size:0.92rem; margin-bottom:0.85rem;">${escapeHtml(job.description)}</p>
         <div class="job-meta">
-          <span>📍 ${escapeHtml(job.location)}</span>
-          <span>💼 ${escapeHtml(job.experience)}</span>
-          <span>💰 ${escapeHtml(job.salary)}</span>
-          <span>🕒 ${escapeHtml(job.postedDate)}</span>
+          <span>${escapeHtml(job.location)}</span>
+          <span>${escapeHtml(job.experience)}</span>
+          <span>${escapeHtml(job.salary)}</span>
+          <span>${escapeHtml(job.postedDate)}</span>
         </div>
         <div class="job-card-footer">
           <span class="badge badge-gray">${escapeHtml(job.category)}</span>
-          <a href="job-details.html?id=${encodeURIComponent(job.id)}" class="btn btn-primary btn-sm">View &amp; Apply</a>
+          <div style="display:flex; gap:0.5rem;">
+            <button type="button" class="btn btn-secondary btn-sm save-card-btn" data-id="${escapeHtml(job.id)}">
+              ${getSavedJobIds().includes(job.id) ? 'Saved' : 'Save Job'}
+            </button>
+            <a href="job-details.html?id=${encodeURIComponent(job.id)}" class="btn btn-primary btn-sm">View Details</a>
+          </div>
         </div>
       </article>
     `)
         .join('');
+    jobsList.querySelectorAll('.save-card-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            if (!id)
+                return;
+            const saved = toggleSavedJobId(id);
+            btn.textContent = saved ? 'Saved' : 'Save Job';
+        });
+    });
     renderPagination(totalPages);
 }
 function renderPagination(totalPages) {

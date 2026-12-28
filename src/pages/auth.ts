@@ -26,6 +26,20 @@ regRole?.addEventListener('change', () => {
   }
 });
 
+function setupPasswordToggle(btnId: string, inputId: string): void {
+  const btn = getEl<HTMLButtonElement>(btnId);
+  const input = getEl<HTMLInputElement>(inputId);
+  btn?.addEventListener('click', () => {
+    if (!input) return;
+    const isHidden = input.type === 'password';
+    input.type = isHidden ? 'text' : 'password';
+    btn.textContent = isHidden ? 'Hide' : 'Show';
+  });
+}
+
+setupPasswordToggle('toggle-login-pw', 'login-password');
+setupPasswordToggle('toggle-reg-pw', 'reg-password');
+
 loginForm?.addEventListener('submit', (e) => {
   e.preventDefault();
   const email = getEl<HTMLInputElement>('login-email')?.value.trim().toLowerCase() ?? '';
