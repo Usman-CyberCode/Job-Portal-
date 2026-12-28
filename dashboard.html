@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — JobBridge</title>
+    <script type="module">
+      import { getCurrentUser } from './dist/utils/storage.js';
+      import { getDashboardUrlForRole } from './dist/utils/dom.js';
+      const user = getCurrentUser();
+      window.location.href = user ? getDashboardUrlForRole(user.role) : 'login.html';
+    </script>
+  </head>
+  <body></body>
+</html>

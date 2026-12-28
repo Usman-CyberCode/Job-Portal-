@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employer Dashboard — JobBridge</title>
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body>
+    <header class="navbar" id="main-navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-icon">JB</span>
+          <span>JobBridge</span>
+        </a>
+        <nav class="nav-links" id="nav-links"></nav>
+        <div class="nav-actions" id="nav-actions"></div>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </header>
+
+    <section class="page-header">
+      <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <h1 id="employer-welcome">Employer Dashboard</h1>
+          <p>Manage your posted jobs and review candidate applications</p>
+        </div>
+        <a href="post-job.html" class="btn btn-secondary">+ Post New Job</a>
+      </div>
+    </section>
+
+    <main class="container dashboard-container">
+      <div class="stats-grid" id="employer-stats"></div>
+
+      <h2 style="font-size:1.25rem; font-weight:700; margin-bottom:1rem;">Your Job Listings</h2>
+      <div class="table-wrapper" style="margin-bottom:2.5rem;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Job Title</th>
+              <th>Location</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="employer-jobs-tbody"></tbody>
+        </table>
+      </div>
+
+      <h2 style="font-size:1.25rem; font-weight:700; margin-bottom:1rem;">Recent Candidate Applications</h2>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Candidate</th>
+              <th>Role</th>
+              <th>Applied Date</th>
+              <th>Status</th>
+              <th>Update Status</th>
+            </tr>
+          </thead>
+          <tbody id="employer-apps-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <script type="module" src="dist/pages/employer-dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login — JobBridge</title>
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body>
+    <header class="navbar" id="main-navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-icon">JB</span>
+          <span>JobBridge</span>
+        </a>
+        <nav class="nav-links" id="nav-links"></nav>
+        <div class="nav-actions" id="nav-actions"></div>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </header>
+
+    <main class="auth-wrapper">
+      <div class="auth-card animate-fade-in">
+        <h1 class="auth-title">Welcome Back</h1>
+        <p class="text-muted" style="margin-bottom:1.25rem;">Sign in to access your JobBridge dashboard</p>
+
+        <div class="demo-box">
+          <strong>Demo Accounts (password: <code>password123</code>):</strong><br />
+          Candidate: <code>candidate@jobbridge.com</code><br />
+          Employer: <code>employer@jobbridge.com</code><br />
+          Admin: <code>admin@jobbridge.com</code>
+        </div>
+
+        <div id="auth-alert"></div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email Address</label>
+            <input type="email" id="login-email" class="form-control" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <input type="password" id="login-password" class="form-control" placeholder="••••••••" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+        </form>
+
+        <p class="text-muted" style="text-align:center; margin-top:1.25rem; font-size:0.9rem;">
+          Don't have an account? <a href="register.html" style="color:var(--navy-700); font-weight:600;">Register</a>
+        </p>
+      </div>
+    </main>
+
+    <script type="module" src="dist/pages/auth.js"></script>
+  </body>
+</html>

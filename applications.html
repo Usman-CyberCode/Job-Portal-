@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Applications — JobBridge</title>
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body>
+    <header class="navbar" id="main-navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-icon">JB</span>
+          <span>JobBridge</span>
+        </a>
+        <nav class="nav-links" id="nav-links"></nav>
+        <div class="nav-actions" id="nav-actions"></div>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </header>
+
+    <section class="page-header">
+      <div class="container">
+        <h1>My Applications</h1>
+        <p>Track the status of your submitted job applications</p>
+      </div>
+    </section>
+
+    <main class="container dashboard-container">
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Job Title</th>
+              <th>Company</th>
+              <th>Applied Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="applications-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <script type="module" src="dist/pages/applications.js"></script>
+  </body>
+</html>

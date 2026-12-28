@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browse Jobs — JobBridge</title>
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body>
+    <header class="navbar" id="main-navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-icon">JB</span>
+          <span>JobBridge</span>
+        </a>
+        <nav class="nav-links" id="nav-links"></nav>
+        <div class="nav-actions" id="nav-actions"></div>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </header>
+
+    <section class="page-header">
+      <div class="container">
+        <h1>Explore Open Positions</h1>
+        <p>Filter by role, location, experience level, and employment type</p>
+      </div>
+    </section>
+
+    <main class="container jobs-layout">
+      <aside class="filters-sidebar">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+          <h2 style="font-size:1.1rem; font-weight:700;">Filters</h2>
+          <button type="button" id="reset-filters-btn" class="btn btn-secondary btn-sm">Reset</button>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="filter-keyword">Keyword</label>
+          <input type="text" id="filter-keyword" class="form-control" placeholder="Title or company" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="filter-location">Location</label>
+          <input type="text" id="filter-location" class="form-control" placeholder="City or Remote" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="filter-category">Category</label>
+          <select id="filter-category" class="form-control">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="filter-type">Job Type</label>
+          <select id="filter-type" class="form-control">
+            <option value="">All Types</option>
+            <option value="Full-time">Full-time</option>
+            <option value="Part-time">Part-time</option>
+            <option value="Remote">Remote</option>
+            <option value="Contract">Contract</option>
+            <option value="Internship">Internship</option>
+          </select>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="filter-experience">Experience Level</label>
+          <select id="filter-experience" class="form-control">
+            <option value="">All Levels</option>
+            <option value="Entry">Entry</option>
+            <option value="Mid-Level">Mid-Level</option>
+            <option value="Senior">Senior</option>
+            <option value="Lead">Lead</option>
+          </select>
+        </div>
+      </aside>
+
+      <section>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+          <p id="jobs-count" class="text-muted" style="font-weight:600;"></p>
+        </div>
+        <div class="jobs-list" id="jobs-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-bottom" style="border-top:none; padding-top:0;">
+        <span>&copy; 2026 JobBridge. All rights reserved.</span>
+        <span>Built with HTML5, CSS3 &amp; TypeScript</span>
+      </div>
+    </footer>
+
+    <script type="module" src="dist/pages/jobs.js"></script>
+  </body>
+</html>

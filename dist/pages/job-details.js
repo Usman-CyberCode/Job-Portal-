@@ -1,0 +1,114 @@
+import { initNavbar } from '../components/navbar.js';
+import { escapeHtml, getEl, getQueryParam } from '../utils/dom.js';
+import { getApplications, getCurrentUser, getJobs, getSavedJobIds, saveApplications, toggleSavedJobId } from '../utils/storage.js';
+initNavbar('jobs');
+const jobId = getQueryParam('id');
+const job = getJobs().find((j) => j.id === jobId);
+const detailsContainer = getEl('job-details-content');
+const applyForm = getEl('apply-form');
+const applyAlert = getEl('apply-alert');
+const applyName = getEl('apply-name');
+const applyEmail = getEl('apply-email');
+const applyCover = getEl('apply-cover');
+const saveJobBtn = getEl('save-job-btn');
+const currentUser = getCurrentUser();
+if (currentUser) {
+    if (applyName)
+        applyName.value = currentUser.name;
+    if (applyEmail)
+        applyEmail.value = currentUser.email;
+}
+if (!job && detailsContainer) {
+    detailsContainer.innerHTML = `
+    <div class="card">
+      <h2>Job Not Found</h2>
+      <p class="text-muted" style="margin:0.75rem 0 1.25rem;">The requested job listing could not be found.</p>
+      <a href="jobs.html" class="btn btn-primary">Back to Jobs</a>
+    </div>
+  `;
+}
+else if (job && detailsContainer) {
+    detailsContainer.innerHTML = `
+    <div class="card animate-fade-in">
+      <div class="job-card-header">
+        <div style="display:flex; gap:1rem; align-items:center;">
+          <div class="company-avatar" style="width:56px; height:56px; font-size:1.2rem;">${escapeHtml(job.companyLogo)}</div>
+          <div>
+            <h1 style="font-size:1.65rem; font-weight:800;">${escapeHtml(job.title)}</h1>
+            <p class="job-company">${escapeHtml(job.company)} • ${escapeHtml(job.location)}</p>
+          </div>
+        </div>
+        <span class="badge badge-navy">${escapeHtml(job.type)}</span>
+      </div>
+
+      <div class="job-meta" style="padding:1rem 0; border-top:1px solid var(--gray-100); border-bottom:1px solid var(--gray-100);">
+        <span>💼 ${escapeHtml(job.experience)}</span>
+        <span>💰 ${escapeHtml(job.salary)}</span>
+        <span>📂 ${escapeHtml(job.category)}</span>
+        <span>🕒 Posted ${escapeHtml(job.postedDate)}</span>
+      </div>
+
+      <div style="margin-top:1.5rem;">
+        <h3 style="font-size:1.15rem; margin-bottom:0.6rem;">Role Overview</h3>
+        <p class="text-muted">${escapeHtml(job.description)}</p>
+      </div>
+
+      <div style="margin-top:1.5rem;">
+        <h3 style="font-size:1.15rem; margin-bottom:0.6rem;">Key Responsibilities</h3>
+        <ul class="details-list">
+          ${job.responsibilities.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
+        </ul>
+      </div>
+
+      <div style="margin-top:1.5rem;">
+        <h3 style="font-size:1.15rem; margin-bottom:0.6rem;">Requirements</h3>
+        <ul class="details-list">
+          ${job.requirements.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
+        </ul>
+      </div>
+    </div>
+  `;
+}
+function updateSaveButton() {
+    if (!saveJobBtn || !job)
+        return;
+    const isSaved = getSavedJobIds().includes(job.id);
+    saveJobBtn.textContent = isSaved ? 'Saved ✓' : 'Save Job';
+}
+updateSaveButton();
+saveJobBtn?.addEventListener('click', () => {
+    if (!job)
+        return;
+    toggleSavedJobId(job.id);
+    updateSaveButton();
+});
+applyForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!job || !applyAlert)
+        return;
+    if (!currentUser) {
+        applyAlert.innerHTML = `<div class="alert alert-danger">Please <a href="login.html" style="text-decoration:underline; font-weight:700;">sign in</a> as a candidate to apply.</div>`;
+        return;
+    }
+    const apps = getApplications();
+    const alreadyApplied = apps.some((a) => a.jobId === job.id && a.candidateId === currentUser.id);
+    if (alreadyApplied) {
+        applyAlert.innerHTML = `<div class="alert alert-danger">You have already applied for this position.</div>`;
+        return;
+    }
+    apps.unshift({
+        id: `app-${Date.now()}`,
+        jobId: job.id,
+        jobTitle: job.title,
+        company: job.company,
+        candidateId: currentUser.id,
+        candidateName: applyName?.value.trim() || currentUser.name,
+        candidateEmail: applyEmail?.value.trim() || currentUser.email,
+        coverLetter: applyCover?.value.trim() || '',
+        appliedDate: new Date().toISOString().split('T')[0],
+        status: 'Pending'
+    });
+    saveApplications(apps);
+    applyAlert.innerHTML = `<div class="alert alert-success">Application submitted successfully! Track it in your <a href="applications.html" style="text-decoration:underline; font-weight:700;">Applications</a> page.</div>`;
+    applyForm.reset();
+});

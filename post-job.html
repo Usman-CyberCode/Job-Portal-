@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Post a Job — JobBridge</title>
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body>
+    <header class="navbar" id="main-navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand-logo">
+          <span class="brand-icon">JB</span>
+          <span>JobBridge</span>
+        </a>
+        <nav class="nav-links" id="nav-links"></nav>
+        <div class="nav-actions" id="nav-actions"></div>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </header>
+
+    <section class="page-header">
+      <div class="container">
+        <h1>Post a New Job</h1>
+        <p>Reach thousands of qualified candidates on JobBridge</p>
+      </div>
+    </section>
+
+    <main class="container dashboard-container" style="max-width:760px;">
+      <div class="card">
+        <div id="post-job-alert"></div>
+        <form id="post-job-form">
+          <div class="form-group">
+            <label class="form-label" for="job-title">Job Title</label>
+            <input type="text" id="job-title" class="form-control" placeholder="e.g. Senior TypeScript Engineer" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="job-company">Company Name</label>
+            <input type="text" id="job-company" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="job-location">Location</label>
+            <input type="text" id="job-location" class="form-control" placeholder="e.g. New York, NY or Remote" required />
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label" for="job-type">Employment Type</label>
+              <select id="job-type" class="form-control">
+                <option value="Full-time">Full-time</option>
+                <option value="Part-time">Part-time</option>
+                <option value="Remote">Remote</option>
+                <option value="Contract">Contract</option>
+                <option value="Internship">Internship</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="job-experience">Experience Level</label>
+              <select id="job-experience" class="form-control">
+                <option value="Entry">Entry</option>
+                <option value="Mid-Level">Mid-Level</option>
+                <option value="Senior">Senior</option>
+                <option value="Lead">Lead</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label" for="job-category">Category</label>
+              <select id="job-category" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="job-salary">Salary Range</label>
+              <input type="text" id="job-salary" class="form-control" placeholder="e.g. $120,000 - $150,000" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="job-description">Job Description</label>
+            <textarea id="job-description" class="form-control" rows="4" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Publish Job Listing</button>
+        </form>
+      </div>
+    </main>
+
+    <script type="module" src="dist/pages/post-job.js"></script>
+  </body>
+</html>

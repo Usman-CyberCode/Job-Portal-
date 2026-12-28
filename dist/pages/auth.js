@@ -1,0 +1,73 @@
+import { initNavbar } from '../components/navbar.js';
+import { getDashboardUrlForRole, getEl } from '../utils/dom.js';
+import { getCurrentUser, getUsers, saveUsers, setCurrentUser } from '../utils/storage.js';
+initNavbar('auth');
+// Redirect if already signed in
+const existingUser = getCurrentUser();
+if (existingUser) {
+    window.location.href = getDashboardUrlForRole(existingUser.role);
+}
+const authAlert = getEl('auth-alert');
+const loginForm = getEl('login-form');
+const registerForm = getEl('register-form');
+const regRole = getEl('reg-role');
+const regCompanyGroup = getEl('reg-company-group');
+regRole?.addEventListener('change', () => {
+    if (!regCompanyGroup)
+        return;
+    if (regRole.value === 'employer') {
+        regCompanyGroup.classList.remove('hidden');
+    }
+    else {
+        regCompanyGroup.classList.add('hidden');
+    }
+});
+loginForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = getEl('login-email')?.value.trim().toLowerCase() ?? '';
+    const password = getEl('login-password')?.value ?? '';
+    const user = getUsers().find((u) => u.email.toLowerCase() === email && u.password === password);
+    if (!user) {
+        if (authAlert) {
+            authAlert.innerHTML = `<div class="alert alert-danger">Invalid email or password. Please try again.</div>`;
+        }
+        return;
+    }
+    if (user.status === 'Suspended') {
+        if (authAlert) {
+            authAlert.innerHTML = `<div class="alert alert-danger">This account has been suspended by an administrator.</div>`;
+        }
+        return;
+    }
+    setCurrentUser(user);
+    window.location.href = getDashboardUrlForRole(user.role);
+});
+registerForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const role = regRole?.value || 'candidate';
+    const name = getEl('reg-name')?.value.trim() ?? '';
+    const companyName = getEl('reg-company')?.value.trim() ?? '';
+    const email = getEl('reg-email')?.value.trim().toLowerCase() ?? '';
+    const password = getEl('reg-password')?.value ?? '';
+    const users = getUsers();
+    if (users.some((u) => u.email.toLowerCase() === email)) {
+        if (authAlert) {
+            authAlert.innerHTML = `<div class="alert alert-danger">An account with this email already exists.</div>`;
+        }
+        return;
+    }
+    const newUser = {
+        id: `usr-${Date.now()}`,
+        name,
+        email,
+        password,
+        role,
+        companyName: role === 'employer' ? companyName || 'Independent Employer' : undefined,
+        createdAt: new Date().toISOString().split('T')[0],
+        status: 'Active'
+    };
+    users.push(newUser);
+    saveUsers(users);
+    setCurrentUser(newUser);
+    window.location.href = getDashboardUrlForRole(newUser.role);
+});
