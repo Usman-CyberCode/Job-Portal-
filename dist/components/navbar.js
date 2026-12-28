@@ -1,5 +1,5 @@
 import { getEl, getDashboardUrlForRole, escapeHtml } from '../utils/dom.js';
-import { getCurrentUser, setCurrentUser } from '../utils/storage.js';
+import { getCurrentUser, getNotifications, setCurrentUser } from '../utils/storage.js';
 export function initNavbar(activePage) {
     const navbar = getEl('main-navbar');
     const navToggle = getEl('nav-toggle');
@@ -18,14 +18,24 @@ export function initNavbar(activePage) {
         ];
         if (user?.role === 'candidate') {
             links.push({ href: 'applications.html', label: 'Applications', key: 'applications' });
+            links.push({ href: 'interviews.html', label: 'Interviews', key: 'interviews' });
             links.push({ href: 'candidate-dashboard.html', label: 'Dashboard', key: 'dashboard' });
         }
         else if (user?.role === 'employer') {
             links.push({ href: 'post-job.html', label: 'Post a Job', key: 'post-job' });
+            links.push({ href: 'interviews.html', label: 'Interviews', key: 'interviews' });
             links.push({ href: 'employer-dashboard.html', label: 'Dashboard', key: 'dashboard' });
         }
         else if (user?.role === 'admin') {
             links.push({ href: 'admin-dashboard.html', label: 'Admin Panel', key: 'dashboard' });
+        }
+        if (user) {
+            const unread = getNotifications().filter((n) => n.userId === user.id && !n.read).length;
+            links.push({
+                href: 'notifications.html',
+                label: unread > 0 ? `Notifications (${unread})` : 'Notifications',
+                key: 'notifications'
+            });
         }
         navLinks.innerHTML = links
             .map((link) => `<a href="${link.href}" class="nav-link ${activePage === link.key ? 'active' : ''}">${link.label}</a>`)

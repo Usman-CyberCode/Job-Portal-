@@ -148,8 +148,11 @@ export interface Interview {
   employerId: string;
   date: string;
   time: string;
-  type: 'Video' | 'Phone' | 'Onsite';
+  duration?: string;
+  type: 'Online' | 'In-person' | 'Video' | 'Phone' | 'Onsite';
   locationOrLink: string;
+  instructions?: string;
+  responseStatus?: 'Pending' | 'Accepted' | 'Declined';
   status: 'Scheduled' | 'Completed' | 'Cancelled';
   createdAt: string;
 }

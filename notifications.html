@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notifications — JobBridge</title>
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body>
+    <header class="navbar" id="main-navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand-logo">JobBridge</a>
+        <nav class="nav-links" id="nav-links"></nav>
+        <div class="nav-actions" id="nav-actions"></div>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">Menu</button>
+      </div>
+    </header>
+
+    <section class="page-header">
+      <div class="container" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+        <div>
+          <h1>Notification Center</h1>
+          <p id="notif-summary" class="text-muted">Stay updated on applications and interviews</p>
+        </div>
+        <button type="button" id="mark-all-read-btn" class="btn btn-secondary">Mark All as Read</button>
+      </div>
+    </section>
+
+    <main class="container" style="padding:2.5rem 1.5rem; max-width:900px;">
+      <div class="jobs-list" id="notifications-list"></div>
+    </main>
+
+    <script type="module" src="dist/pages/notifications.js"></script>
+  </body>
+</html>

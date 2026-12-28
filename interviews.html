@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interviews — JobBridge</title>
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+  </head>
+  <body>
+    <header class="navbar" id="main-navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand-logo">JobBridge</a>
+        <nav class="nav-links" id="nav-links"></nav>
+        <div class="nav-actions" id="nav-actions"></div>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">Menu</button>
+      </div>
+    </header>
+
+    <section class="page-header">
+      <div class="container">
+        <h1>Interview Management</h1>
+        <p id="interviews-subtitle" class="text-muted">Schedule, track, and respond to interviews</p>
+      </div>
+    </section>
+
+    <main class="container" style="padding:2.5rem 1.5rem;">
+      <section id="employer-schedule-section" class="card hidden" style="margin-bottom:2rem;">
+        <h2 id="schedule-form-title" style="font-size:1.2rem; font-weight:700; color:var(--navy); margin-bottom:1rem;">Schedule New Interview</h2>
+        <div id="interview-alert"></div>
+        <form id="interview-form">
+          <input type="hidden" id="int-edit-id" />
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label" for="int-application">Candidate Application</label>
+              <select id="int-application" class="form-control" required></select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="int-type">Interview Type</label>
+              <select id="int-type" class="form-control">
+                <option value="Online">Online</option>
+                <option value="In-person">In-person</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem;">
+            <div class="form-group">
+              <label class="form-label" for="int-date">Date</label>
+              <input type="date" id="int-date" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="int-time">Time</label>
+              <input type="time" id="int-time" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="int-duration">Duration</label>
+              <input type="text" id="int-duration" class="form-control" placeholder="e.g. 45 mins" value="45 mins" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="int-location">Meeting Link or Location</label>
+            <input type="text" id="int-location" class="form-control" placeholder="https://meet.example.com/... or Office Address" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="int-instructions">Additional Instructions (optional)</label>
+            <textarea id="int-instructions" class="form-control" rows="2" placeholder="Preparation notes or panel details..."></textarea>
+          </div>
+          <div style="display:flex; gap:0.75rem;">
+            <button type="submit" class="btn btn-primary" id="int-submit-btn">Send Interview Invitation</button>
+            <button type="button" class="btn btn-secondary hidden" id="int-cancel-edit-btn">Cancel Edit</button>
+          </div>
+        </form>
+      </section>
+
+      <h2 style="font-size:1.25rem; font-weight:700; color:var(--navy); margin-bottom:1rem;">Scheduled &amp; Past Interviews</h2>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Role &amp; Company</th>
+              <th>Candidate</th>
+              <th>Date &amp; Time</th>
+              <th>Type &amp; Location</th>
+              <th>Status / Response</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="interviews-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <script type="module" src="dist/pages/interviews.js"></script>
+  </body>
+</html>
