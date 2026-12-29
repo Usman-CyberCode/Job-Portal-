@@ -1,6 +1,6 @@
 import { initNavbar } from '../components/navbar.js';
 import { escapeHtml, getEl, getQueryParam } from '../utils/dom.js';
-import { addApplicationSafely, addNotification, getCompanies, getCurrentUser, getJobs, getSavedJobIds, recordJobView, toggleSavedJobId } from '../utils/storage.js';
+import { addApplicationSafely, addNotification, getCompanies, getCurrentUser, getJobReports, getJobs, getSavedJobIds, recordJobView, saveJobReports, toggleSavedJobId } from '../utils/storage.js';
 initNavbar('jobs');
 const jobId = getQueryParam('id');
 const job = getJobs().find((j) => j.id === jobId);
@@ -147,4 +147,36 @@ applyForm?.addEventListener('submit', (e) => {
     addNotification(currentUser.id, 'Application Submitted', `Your application for ${job.title} at ${job.company} was submitted.`);
     applyAlert.innerHTML = `<div class="alert alert-success">Application submitted successfully. Track it in your <a href="applications.html" style="text-decoration:underline; font-weight:700;">Applications</a> page.</div>`;
     applyForm.reset();
+});
+const reportCard = getEl('report-job-card');
+const reportForm = getEl('report-job-form');
+const reportAlert = getEl('report-alert');
+if (currentUser?.role === 'candidate' && job && reportCard) {
+    reportCard.classList.remove('hidden');
+}
+reportForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!job || !currentUser || !reportAlert)
+        return;
+    const reports = getJobReports();
+    const duplicate = reports.some((r) => r.jobId === job.id && r.reporterId === currentUser.id);
+    if (duplicate) {
+        reportAlert.innerHTML = `<div class="alert alert-danger">You have already reported this job posting.</div>`;
+        return;
+    }
+    const reason = getEl('report-reason')?.value ?? 'Other';
+    const details = getEl('report-details')?.value.trim() ?? '';
+    reports.unshift({
+        id: `rep-${Date.now()}`,
+        jobId: job.id,
+        jobTitle: job.title,
+        reporterId: currentUser.id,
+        reason,
+        details,
+        status: 'Pending',
+        createdAt: new Date().toISOString().split('T')[0]
+    });
+    saveJobReports(reports);
+    reportAlert.innerHTML = `<div class="alert alert-success">Report submitted for admin review.</div>`;
+    reportForm.reset();
 });

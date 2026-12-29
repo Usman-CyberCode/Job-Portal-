@@ -180,7 +180,8 @@ export interface JobReport {
   reporterId: string;
   reason: string;
   details: string;
-  status: 'Open' | 'Resolved' | 'Dismissed';
+  status: 'Pending' | 'Open' | 'Under Review' | 'Resolved' | 'Dismissed';
+  adminNotes?: string;
   createdAt: string;
 }
 
@@ -190,7 +191,9 @@ export interface CompanyVerification {
   companyName: string;
   employerId: string;
   registrationNumber: string;
-  status: 'Pending' | 'Verified' | 'Rejected';
+  status: 'Pending' | 'Approved' | 'Verified' | 'Rejected';
+  rejectionReason?: string;
+  history?: Array<{ status: string; date: string; note?: string }>;
   submittedAt: string;
 }
 

@@ -23,25 +23,38 @@
       <aside class="dashboard-sidebar">
         <div class="sidebar-heading">Admin Control</div>
         <a href="admin-dashboard.html" class="sidebar-link active">Platform Overview</a>
+        <a href="notifications.html" class="sidebar-link">Notifications</a>
         <a href="jobs.html" class="sidebar-link">Public Job Board</a>
       </aside>
 
       <main class="dashboard-main">
         <div class="dashboard-header-bar">
           <div>
-            <h1 style="font-size:1.75rem; font-weight:800; color:var(--navy-deep);">Admin Control Panel</h1>
-            <p class="text-muted">Manage platform jobs, registered users, and company verifications</p>
+            <h1 style="font-size:1.75rem; font-weight:700; color:var(--navy);">Admin Control Panel</h1>
+            <p class="text-muted">Platform analytics, user management, company verification, and job reports</p>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.5rem;">
+            <label for="analytics-date-filter" class="text-muted" style="font-size:0.86rem; font-weight:600;">Period:</label>
+            <select id="analytics-date-filter" class="form-control" style="width:auto;">
+              <option value="all">All Time</option>
+              <option value="7">Last 7 Days</option>
+              <option value="30">Last 30 Days</option>
+              <option value="90">Last 90 Days</option>
+            </select>
           </div>
         </div>
 
         <div class="stats-grid" id="admin-stats"></div>
+        <div id="admin-analytics-breakdown" style="display:grid; grid-template-columns:1fr 1fr; gap:1.25rem; margin-bottom:2rem;"></div>
 
         <div class="tab-bar">
           <button type="button" class="tab-btn active" id="tab-jobs">Manage Jobs</button>
           <button type="button" class="tab-btn" id="tab-users">Manage Users</button>
           <button type="button" class="tab-btn" id="tab-companies">Company Verification</button>
+          <button type="button" class="tab-btn" id="tab-reports">Job Reports</button>
         </div>
 
+        <div id="admin-controls-bar" style="margin-bottom:1rem;"></div>
         <div class="table-wrapper" id="admin-table-container"></div>
       </main>
     </div>
