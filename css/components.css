@@ -1,31 +1,32 @@
 /* Navbar */
 .navbar {
-  background-color: var(--bg-main);
+  background-color: var(--bg-card);
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 100;
+  box-shadow: var(--shadow-subtle);
 }
 
 .navbar-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 68px;
+  height: 70px;
   gap: 1.5rem;
 }
 
 .brand-logo {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.3rem;
+  font-weight: 800;
   color: var(--navy);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 1.75rem;
 }
 
 .nav-link {
@@ -33,7 +34,7 @@
   font-weight: 500;
   color: var(--text-secondary);
   transition: color var(--transition);
-  padding: 0.25rem 0;
+  padding: 0.35rem 0;
   border-bottom: 2px solid transparent;
 }
 
@@ -43,6 +44,7 @@
 }
 
 .nav-link.active {
+  font-weight: 600;
   border-bottom-color: var(--blue);
 }
 
@@ -57,11 +59,11 @@
   background: var(--bg-main);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  padding: 0.4rem 0.75rem;
+  padding: 0.4rem 0.8rem;
   cursor: pointer;
   color: var(--text-primary);
   font-size: 0.88rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* Buttons */
@@ -69,13 +71,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.6rem 1.2rem;
+  padding: 0.6rem 1.25rem;
   border-radius: var(--radius-sm);
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .btn-primary {
@@ -83,8 +90,9 @@
   color: var(--text-inverse);
 }
 
-.btn-primary:hover {
+.btn-primary:hover:not(:disabled) {
   background-color: var(--blue-hover);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
 }
 
 .btn-navy {
@@ -92,18 +100,19 @@
   color: var(--text-inverse);
 }
 
-.btn-navy:hover {
-  background-color: #1E326D;
+.btn-navy:hover:not(:disabled) {
+  background-color: var(--navy-hover);
 }
 
 .btn-secondary {
-  background-color: var(--bg-main);
+  background-color: var(--bg-card);
   color: var(--text-primary);
   border-color: var(--border-strong);
 }
 
-.btn-secondary:hover {
-  background-color: var(--bg-secondary);
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-main);
+  border-color: var(--text-secondary);
 }
 
 .btn-outline-navy {
@@ -112,9 +121,9 @@
   border-color: var(--border-strong);
 }
 
-.btn-outline-navy:hover {
+.btn-outline-navy:hover:not(:disabled) {
   border-color: var(--navy);
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-main);
 }
 
 .btn-danger {
@@ -123,7 +132,7 @@
   border-color: #FECACA;
 }
 
-.btn-danger:hover {
+.btn-danger:hover:not(:disabled) {
   background-color: #FEE2E2;
 }
 
@@ -133,7 +142,7 @@
 }
 
 .btn-lg {
-  padding: 0.75rem 1.5rem;
+  padding: 0.78rem 1.6rem;
   font-size: 0.96rem;
 }
 
@@ -141,10 +150,10 @@
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.2rem 0.6rem;
+  padding: 0.22rem 0.65rem;
   border-radius: var(--radius-sm);
   font-size: 0.78rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .badge-navy {
@@ -155,7 +164,6 @@
 .badge-gray {
   background-color: var(--bg-secondary);
   color: var(--text-secondary);
-  border: 1px solid var(--border);
 }
 
 .badge-success {
@@ -180,11 +188,12 @@
   border-radius: var(--radius);
   padding: 1.5rem;
   box-shadow: var(--shadow-subtle);
-  transition: border-color var(--transition);
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
 .card-hover:hover {
   border-color: var(--border-strong);
+  box-shadow: var(--shadow-card);
 }
 
 .job-card-header {
@@ -197,7 +206,7 @@
 
 .job-title {
   font-size: 1.08rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--navy);
   margin-bottom: 0.2rem;
 }
@@ -234,24 +243,25 @@
 .form-label {
   display: block;
   font-size: 0.86rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 0.4rem;
 }
 
 .form-control {
   width: 100%;
-  padding: 0.62rem 0.85rem;
+  padding: 0.65rem 0.9rem;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
-  background-color: var(--bg-main);
+  background-color: var(--bg-card);
   color: var(--text-primary);
-  transition: border-color var(--transition);
+  transition: border-color var(--transition), box-shadow var(--transition);
 }
 
 .form-control:focus {
   outline: none;
   border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
 }
 
 .alert {
@@ -276,7 +286,7 @@
 
 /* Footer */
 .footer {
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-card);
   color: var(--text-secondary);
   border-top: 1px solid var(--border);
   padding: 4rem 0 2rem;
@@ -292,16 +302,16 @@
 
 .footer-brand {
   color: var(--navy);
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.3rem;
+  font-weight: 800;
   margin-bottom: 0.65rem;
   display: inline-block;
 }
 
 .footer-heading {
-  color: var(--text-primary);
+  color: var(--navy);
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 0.85rem;
 }
 
@@ -316,7 +326,7 @@
 }
 
 .footer-links a:hover {
-  color: var(--navy);
+  color: var(--blue);
 }
 
 .footer-bottom {
@@ -354,19 +364,20 @@
     position: absolute;
     left: 0;
     right: 0;
-    background-color: var(--bg-main);
+    background-color: var(--bg-card);
     padding: 1rem 1.5rem;
     border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
   }
 
   .navbar.open .nav-links {
-    top: 68px;
+    top: 70px;
     align-items: flex-start;
     gap: 1rem;
   }
 
   .navbar.open .nav-actions {
-    top: 225px;
+    top: 230px;
     align-items: stretch;
   }
 

@@ -1,163 +1,248 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JobBridge — Modern Career &amp; Recruitment Platform</title>
-  <link rel="stylesheet" href="css/variables.css" />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/landing.css" />
-</head>
-
-<body>
-  <header class="navbar" id="main-navbar">
-    <div class="container navbar-inner">
-      <a href="index.html" class="brand-logo">JobBridge</a>
-      <nav class="nav-links" id="nav-links"></nav>
-      <div class="nav-actions" id="nav-actions"></div>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">Menu</button>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container hero-content">
-        <h1 class="hero-title">Find the Career You Deserve on JobBridge</h1>
-        <p class="hero-subtitle">
-          Connect directly with verified companies hiring across software engineering, product design, finance, and
-          operations.
-        </p>
-
-        <form class="hero-search" id="hero-search-form">
-          <div class="search-input-wrap">
-            <input type="text" id="hero-keyword" placeholder="Job title, skill, or company"
-              aria-label="Job title or keyword" />
-          </div>
-          <div class="search-input-wrap">
-            <input type="text" id="hero-location" placeholder="City, state, or Remote" aria-label="Location" />
-          </div>
-          <button type="submit" class="btn btn-primary btn-lg">Search Jobs</button>
-        </form>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobBridge — Modern Recruitment &amp; Career Platform</title>
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/landing.css" />
+  </head>
+  <body>
+    <header class="navbar" id="main-navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand-logo">JobBridge</a>
+        <nav class="nav-links" id="nav-links"></nav>
+        <div class="nav-actions" id="nav-actions"></div>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">Menu</button>
       </div>
-    </section>
+    </header>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
           <div>
-            <span class="section-eyebrow">Curated Roles</span>
-            <h2 class="section-title">Featured Opportunities</h2>
-            <p class="section-subtitle">Hand-picked positions from fast-growing organizations</p>
-          </div>
-          <a href="jobs.html" class="btn btn-outline-navy">Browse All Jobs →</a>
-        </div>
-        <div class="jobs-grid" id="featured-jobs-grid"></div>
-      </div>
-    </section>
-
-    <section class="section" style="padding-top: 0">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-eyebrow">Explore By Field</span>
-            <h2 class="section-title">Popular Job Categories</h2>
-            <p class="section-subtitle">Discover roles tailored to your expertise</p>
-          </div>
-        </div>
-        <div class="categories-grid" id="categories-grid"></div>
-      </div>
-    </section>
-
-    <section class="section steps-section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-eyebrow">Simple Process</span>
-            <h2 class="section-title">How JobBridge Works</h2>
-            <p class="section-subtitle">From profile creation to your next offer in three steps</p>
-          </div>
-        </div>
-        <div class="steps-grid">
-          <div class="step-card">
-            <div class="step-number">1</div>
-            <h3 class="step-title">Create Your Account</h3>
-            <p class="text-muted">
-              Sign up as a Job Seeker or Employer in seconds to unlock personalized dashboards.
+            <span class="hero-eyebrow">YOUR NEXT OPPORTUNITY STARTS HERE</span>
+            <h1 class="hero-title">
+              Find the <span class="hero-highlight">Right Opportunity</span>.<br />
+              Build Your Future.
+            </h1>
+            <p class="hero-subtitle">
+              Discover meaningful career opportunities, connect with verified employers, and take the next step in your professional journey.
             </p>
+
+            <div class="hero-ctas">
+              <a href="jobs.html" class="btn btn-primary btn-lg">Explore Jobs</a>
+              <a href="register.html" class="btn btn-outline-navy btn-lg">Create Your Profile</a>
+            </div>
+
+            <form class="hero-search" id="hero-search-form">
+              <div class="search-input-wrap">
+                <input
+                  type="text"
+                  id="hero-keyword"
+                  placeholder="Job title, skill, or company"
+                  aria-label="Job title or keyword"
+                />
+              </div>
+              <div class="search-input-wrap">
+                <input
+                  type="text"
+                  id="hero-location"
+                  placeholder="City, state, or Remote"
+                  aria-label="Location"
+                />
+              </div>
+              <button type="submit" class="btn btn-navy">Search</button>
+            </form>
+
+            <p class="hero-trust">Connecting talented people with growing companies.</p>
           </div>
-          <div class="step-card">
-            <div class="step-number">2</div>
-            <h3 class="step-title">Search &amp; Filter Roles</h3>
-            <p class="text-muted">
-              Narrow down opportunities by keyword, location, experience level, and employment type.
-            </p>
+
+          <aside class="hero-preview-card" aria-label="Recruitment workspace preview">
+            <div class="preview-topbar">
+              <span class="preview-title">Candidate Workspace</span>
+              <span class="badge badge-navy">Demo Preview</span>
+            </div>
+
+            <div class="preview-job-box">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.4rem;">
+                <strong style="color:#102442; font-size:0.98rem;">Senior Frontend Engineer</strong>
+                <span class="badge badge-success">Active</span>
+              </div>
+              <p class="text-muted" style="font-size:0.84rem; margin-bottom:0.5rem;">Northstar Systems &middot; San Francisco, CA</p>
+              <span style="font-size:0.84rem; font-weight:600; color:#152238;">$145,000 - $175,000 / year</span>
+            </div>
+
+            <div class="preview-status-grid">
+              <div class="preview-stat">
+                <div class="preview-stat-label">Application</div>
+                <div class="preview-stat-val">Shortlisted</div>
+              </div>
+              <div class="preview-stat">
+                <div class="preview-stat-label">Profile</div>
+                <div class="preview-stat-val">85% Ready</div>
+              </div>
+              <div class="preview-stat">
+                <div class="preview-stat-label">Interviews</div>
+                <div class="preview-stat-val">Scheduled</div>
+              </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-top:0.75rem; border-top:1px solid #E5EAF1; font-size:0.84rem;">
+              <span class="text-muted">Direct employer tracking</span>
+              <a href="jobs.html" style="color:#2563EB; font-weight:600;">Browse Openings</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="stats-strip">
+        <div class="container stats-strip-grid">
+          <div class="strip-item">
+            <div class="strip-value">Curated Roles</div>
+            <div class="strip-label">Available Opportunities (Demo Data)</div>
           </div>
-          <div class="step-card">
-            <div class="step-number">3</div>
-            <h3 class="step-title">Apply &amp; Track Progress</h3>
-            <p class="text-muted">
-              Submit applications with one click and monitor real-time status updates from hiring teams.
-            </p>
+          <div class="strip-item">
+            <div class="strip-value">Verified Teams</div>
+            <div class="strip-label">Featured Companies (Demo Data)</div>
+          </div>
+          <div class="strip-item">
+            <div class="strip-value">8 Tracks</div>
+            <div class="strip-label">Career Categories</div>
+          </div>
+          <div class="strip-item">
+            <div class="strip-value">3 Portals</div>
+            <div class="strip-label">Candidate, Employer &amp; Admin</div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="section">
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Featured Opportunities</h2>
+              <p class="section-subtitle">Hand-picked positions from growing organizations</p>
+            </div>
+            <a href="jobs.html" class="btn btn-outline-navy">View All Jobs</a>
+          </div>
+          <div class="jobs-grid" id="featured-jobs-grid"></div>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Career Categories</h2>
+              <p class="section-subtitle">Explore roles tailored to your area of expertise</p>
+            </div>
+          </div>
+          <div class="categories-grid" id="categories-grid"></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">How JobBridge Works</h2>
+              <p class="section-subtitle">From profile creation to your next offer in three steps</p>
+            </div>
+          </div>
+          <div class="steps-grid">
+            <div class="step-card">
+              <div class="step-number">01 — Profile</div>
+              <h3 class="step-title">Create Your Profile</h3>
+              <p class="text-muted">
+                Build your candidate profile and printable resume in minutes to stand out to hiring teams.
+              </p>
+            </div>
+            <div class="step-card">
+              <div class="step-number">02 — Search</div>
+              <h3 class="step-title">Discover Opportunities</h3>
+              <p class="text-muted">
+                Filter openings by salary, work mode, experience level, and location, or compare roles side by side.
+              </p>
+            </div>
+            <div class="step-card">
+              <div class="step-number">03 — Track</div>
+              <h3 class="step-title">Apply and Track Progress</h3>
+              <p class="text-muted">
+                Submit applications directly and monitor status updates and interview invitations in real time.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Featured Companies</h2>
+              <p class="section-subtitle">Organizations actively recruiting on JobBridge</p>
+            </div>
+          </div>
+          <div class="companies-grid" id="companies-grid"></div>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <div class="container">
+          <h2 class="cta-title">Your Next Career Move Starts Here</h2>
+          <p class="cta-subtitle">
+            Join JobBridge and discover opportunities that move your career forward.
+          </p>
+          <div class="cta-actions">
+            <a href="jobs.html" class="btn btn-primary btn-lg">Explore Opportunities</a>
+            <a href="register.html" class="btn btn-secondary btn-lg">Get Started</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
       <div class="container">
-        <div class="section-header">
+        <div class="footer-grid">
           <div>
-            <span class="section-eyebrow">Top Employers</span>
-            <h2 class="section-title">Featured Companies</h2>
-            <p class="section-subtitle">Verified organizations actively hiring on JobBridge</p>
+            <a href="index.html" class="footer-brand">JobBridge</a>
+            <p>Connecting talented professionals with verified employers through a clean, structured recruitment platform.</p>
+          </div>
+          <div>
+            <h4 class="footer-heading">Explore</h4>
+            <ul class="footer-links">
+              <li><a href="jobs.html">Explore Jobs</a></li>
+              <li><a href="job-comparison.html">Compare Jobs</a></li>
+              <li><a href="company-profile.html?id=comp-1">Companies</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Career Resources</h4>
+            <ul class="footer-links">
+              <li><a href="candidate-profile.html">Candidate Profile</a></li>
+              <li><a href="resume-builder.html">Resume Builder</a></li>
+              <li><a href="applications.html">Application Tracker</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Account</h4>
+            <ul class="footer-links">
+              <li><a href="login.html">Login</a></li>
+              <li><a href="register.html">Register</a></li>
+              <li><a href="post-job.html">Post a Job</a></li>
+            </ul>
           </div>
         </div>
-        <div class="companies-grid" id="companies-grid"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <a href="index.html" class="footer-brand">JobBridge</a>
-          <p>Connecting ambitious professionals with forward-thinking companies worldwide.</p>
-        </div>
-        <div>
-          <h4 class="footer-heading">For Candidates</h4>
-          <ul class="footer-links">
-            <li><a href="jobs.html">Browse Jobs</a></li>
-            <li><a href="candidate-dashboard.html">Candidate Dashboard</a></li>
-            <li><a href="applications.html">My Applications</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="footer-heading">For Employers</h4>
-          <ul class="footer-links">
-            <li><a href="post-job.html">Post a Job</a></li>
-            <li><a href="employer-dashboard.html">Employer Dashboard</a></li>
-            <li><a href="register.html">Create Employer Account</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="footer-heading">Platform</h4>
-          <ul class="footer-links">
-            <li><a href="login.html">Sign In</a></li>
-            <li><a href="admin-dashboard.html">Admin Portal</a></li>
-          </ul>
+        <div class="footer-bottom">
+          <span>&copy; 2026 JobBridge. All rights reserved.</span>
+          <span>HTML5 &middot; CSS3 &middot; TypeScript</span>
         </div>
       </div>
-      <div class="footer-bottom">
-        <span>&copy; 2026 JobBridge. All rights reserved.</span>
-        <span>Built with HTML5, CSS3 &amp; TypeScript</span>
-      </div>
-    </div>
-  </footer>
+    </footer>
 
-  <script type="module" src="dist/pages/index.js"></script>
-</body>
-
+    <script type="module" src="dist/pages/index.js"></script>
+  </body>
 </html>

@@ -1,6 +1,6 @@
 /* Page Header */
 .page-header {
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-card);
   border-bottom: 1px solid var(--border);
   padding: 2.5rem 0;
 }
@@ -33,6 +33,7 @@
   height: fit-content;
   position: sticky;
   top: 88px;
+  box-shadow: var(--shadow-subtle);
 }
 
 .jobs-toolbar {
@@ -80,7 +81,7 @@
 .auth-split {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: calc(100vh - 68px);
+  min-height: calc(100vh - 70px);
 }
 
 .auth-brand-panel {
@@ -119,7 +120,7 @@
   align-items: center;
   justify-content: center;
   padding: 3rem 1.5rem;
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-main);
 }
 
 .auth-card {
@@ -129,6 +130,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 2.25rem;
+  box-shadow: var(--shadow-card);
 }
 
 .auth-title {
@@ -138,25 +140,15 @@
   margin-bottom: 0.35rem;
 }
 
-.demo-box {
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 0.85rem;
-  font-size: 0.82rem;
-  color: var(--text-primary);
-  margin-bottom: 1.25rem;
-}
-
 /* Dashboard with Sidebar */
 .dashboard-shell {
   display: grid;
-  grid-template-columns: 240px 1fr;
+  grid-template-columns: 245px 1fr;
   flex: 1;
 }
 
 .dashboard-sidebar {
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-card);
   border-right: 1px solid var(--border);
   padding: 1.75rem 1rem;
   display: flex;
@@ -165,12 +157,12 @@
 }
 
 .sidebar-heading {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-secondary);
   padding: 0 0.75rem 0.5rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .sidebar-link {
@@ -185,14 +177,14 @@
 
 .sidebar-link:hover,
 .sidebar-link.active {
-  background-color: var(--bg-main);
-  color: var(--navy);
-  border: 1px solid var(--border);
+  background-color: var(--blue-tint);
+  color: var(--blue);
+  font-weight: 600;
 }
 
 .dashboard-main {
   padding: 2.25rem 2.5rem;
-  max-width: 1080px;
+  max-width: 1100px;
   width: 100%;
 }
 
@@ -216,17 +208,18 @@
   background-color: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 1.25rem;
+  padding: 1.35rem;
+  box-shadow: var(--shadow-subtle);
 }
 
 .stat-label {
   font-size: 0.84rem;
   color: var(--text-secondary);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .stat-value {
-  font-size: 1.75rem;
+  font-size: 1.8rem;
   font-weight: 700;
   color: var(--navy);
   margin-top: 0.25rem;
@@ -236,7 +229,6 @@
   width: 100%;
   height: 8px;
   background-color: var(--bg-secondary);
-  border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   overflow: hidden;
   margin-top: 0.75rem;
@@ -252,6 +244,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow-x: auto;
+  box-shadow: var(--shadow-subtle);
 }
 
 .data-table {
@@ -262,13 +255,13 @@
 }
 
 .data-table th {
-  background-color: var(--bg-secondary);
+  background-color: var(--bg-main);
   color: var(--text-secondary);
-  font-weight: 600;
-  font-size: 0.8rem;
+  font-weight: 700;
+  font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  padding: 0.85rem 1.25rem;
+  padding: 0.9rem 1.25rem;
   border-bottom: 1px solid var(--border);
 }
 
@@ -276,6 +269,10 @@
   padding: 0.95rem 1.25rem;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--bg-main);
 }
 
 .tab-bar {
@@ -286,12 +283,12 @@
 }
 
 .tab-btn {
-  padding: 0.55rem 1.1rem;
+  padding: 0.55rem 1.15rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
-  background-color: var(--bg-main);
+  background-color: var(--bg-card);
   color: var(--text-primary);
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   transition: background-color var(--transition), color var(--transition);
 }
