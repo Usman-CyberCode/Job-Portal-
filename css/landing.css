@@ -87,63 +87,74 @@
   font-weight: 500;
 }
 
-/* Right-Column Recruitment Dashboard Preview */
-.hero-preview-card {
-  background-color: #FFFFFF;
-  border: 1px solid #E5EAF1;
+/* Right-Column Hero Photo & Floating UI Cards */
+.hero-media {
+  position: relative;
+}
+
+.hero-photo-wrap {
   border-radius: 12px;
-  box-shadow: 0 12px 32px rgba(16, 36, 66, 0.08);
-  padding: 1.5rem;
-}
-
-.preview-topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 1rem;
-  margin-bottom: 1.15rem;
-  border-bottom: 1px solid #E5EAF1;
-}
-
-.preview-title {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #102442;
-}
-
-.preview-job-box {
-  background-color: #F7F9FC;
+  overflow: hidden;
   border: 1px solid #E5EAF1;
-  border-radius: 8px;
-  padding: 1rem;
-  margin-bottom: 1rem;
+  box-shadow: 0 12px 32px rgba(16, 36, 66, 0.08);
+  aspect-ratio: 16 / 11;
+  background-color: #F7F9FC;
 }
 
-.preview-status-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.65rem;
-  margin-bottom: 1rem;
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.preview-stat {
+.hero-float-card {
+  position: absolute;
   background-color: #FFFFFF;
   border: 1px solid #E5EAF1;
   border-radius: 8px;
-  padding: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  box-shadow: 0 8px 20px rgba(16, 36, 66, 0.1);
+  font-size: 0.82rem;
+  z-index: 2;
 }
 
-.preview-stat-label {
-  font-size: 0.75rem;
-  color: #64748B;
-  font-weight: 600;
+.hero-float-top {
+  top: 1rem;
+  left: -1rem;
 }
 
-.preview-stat-val {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #102442;
-  margin-top: 0.15rem;
+.hero-float-mid {
+  bottom: 4.5rem;
+  right: -1rem;
+}
+
+.hero-float-bottom {
+  bottom: 1rem;
+  left: 1rem;
+}
+
+/* Split Feature Sections (Career Growth & Employer Hiring) */
+.feature-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.feature-photo-wrap {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #E5EAF1;
+  aspect-ratio: 16 / 10;
+  background-color: #F7F9FC;
+}
+
+.feature-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 /* Trust / Demo Statistics Strip */
@@ -333,7 +344,14 @@
   .steps-grid,
   .companies-grid,
   .stats-strip-grid,
-  .preview-status-grid {
+  .feature-split {
     grid-template-columns: 1fr;
+  }
+
+  .hero-float-top,
+  .hero-float-mid,
+  .hero-float-bottom {
+    position: static;
+    margin-top: 0.65rem;
   }
 }
