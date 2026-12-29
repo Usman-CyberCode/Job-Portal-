@@ -1,6 +1,6 @@
 import { initNavbar } from '../components/navbar.js';
 import { escapeHtml, getEl, getQueryParam } from '../utils/dom.js';
-import { addApplicationSafely, addNotification, getCompanies, getCurrentUser, getJobReports, getJobs, getSavedJobIds, recordJobView, saveJobReports, toggleSavedJobId } from '../utils/storage.js';
+import { addApplicationSafely, addNotification, getCompanies, getCompareJobIds, getCurrentUser, getJobReports, getJobs, getSavedJobIds, recordJobView, saveJobReports, toggleCompareJobId, toggleSavedJobId } from '../utils/storage.js';
 initNavbar('jobs');
 const jobId = getQueryParam('id');
 const job = getJobs().find((j) => j.id === jobId);
@@ -12,6 +12,7 @@ const applyName = getEl('apply-name');
 const applyEmail = getEl('apply-email');
 const applyCover = getEl('apply-cover');
 const saveJobBtn = getEl('save-job-btn');
+const compareJobBtn = getEl('compare-job-btn');
 const currentUser = getCurrentUser();
 if (currentUser) {
     if (applyName)
@@ -114,6 +115,24 @@ saveJobBtn?.addEventListener('click', () => {
         return;
     toggleSavedJobId(job.id);
     updateSaveButton();
+});
+function updateCompareButton() {
+    if (!compareJobBtn || !job)
+        return;
+    const isComparing = getCompareJobIds().includes(job.id);
+    compareJobBtn.textContent = isComparing ? 'Remove from Compare' : 'Add to Compare';
+}
+updateCompareButton();
+compareJobBtn?.addEventListener('click', () => {
+    if (!job)
+        return;
+    const res = toggleCompareJobId(job.id);
+    if (res.limitReached) {
+        window.alert('You can compare up to 3 jobs at a time.');
+        return;
+    }
+    updateCompareButton();
+    initNavbar('jobs');
 });
 applyForm?.addEventListener('submit', (e) => {
     e.preventDefault();

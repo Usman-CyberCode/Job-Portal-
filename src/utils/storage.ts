@@ -37,7 +37,8 @@ const KEYS = {
   NOTIFICATIONS: 'jobbridge_notifications',
   JOB_REPORTS: 'jobbridge_job_reports',
   VERIFICATIONS: 'jobbridge_verifications',
-  JOB_VIEWS: 'jobbridge_job_views'
+  JOB_VIEWS: 'jobbridge_job_views',
+  COMPARE_JOBS: 'jobbridge_compare_jobs'
 };
 
 function readStore<T>(key: string, fallback: T): T {
@@ -225,4 +226,27 @@ export function recordJobView(userId: string, jobId: string): void {
     viewedAt: new Date().toISOString().split('T')[0]
   });
   writeStore(KEYS.JOB_VIEWS, views.slice(0, 20));
+}
+
+export function getCompareJobIds(): string[] {
+  return readStore<string[]>(KEYS.COMPARE_JOBS, []);
+}
+
+export function toggleCompareJobId(jobId: string): { added: boolean; count: number; limitReached: boolean } {
+  const current = getCompareJobIds();
+  if (current.includes(jobId)) {
+    const updated = current.filter((id) => id !== jobId);
+    writeStore(KEYS.COMPARE_JOBS, updated);
+    return { added: false, count: updated.length, limitReached: false };
+  }
+  if (current.length >= 3) {
+    return { added: false, count: current.length, limitReached: true };
+  }
+  const updated = [...current, jobId];
+  writeStore(KEYS.COMPARE_JOBS, updated);
+  return { added: true, count: updated.length, limitReached: false };
+}
+
+export function clearCompareJobIds(): void {
+  writeStore(KEYS.COMPARE_JOBS, []);
 }

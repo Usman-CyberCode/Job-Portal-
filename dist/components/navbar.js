@@ -1,5 +1,5 @@
 import { getEl, getDashboardUrlForRole, escapeHtml } from '../utils/dom.js';
-import { getCurrentUser, getNotifications, setCurrentUser } from '../utils/storage.js';
+import { getCompareJobIds, getCurrentUser, getNotifications, setCurrentUser } from '../utils/storage.js';
 export function initNavbar(activePage) {
     const navbar = getEl('main-navbar');
     const navToggle = getEl('nav-toggle');
@@ -12,9 +12,11 @@ export function initNavbar(activePage) {
     }
     const user = getCurrentUser();
     if (navLinks) {
+        const compareCount = getCompareJobIds().length;
         const links = [
             { href: 'index.html', label: 'Home', key: 'home' },
-            { href: 'jobs.html', label: 'Find Jobs', key: 'jobs' }
+            { href: 'jobs.html', label: 'Find Jobs', key: 'jobs' },
+            { href: 'job-comparison.html', label: compareCount > 0 ? `Compare (${compareCount})` : 'Compare', key: 'compare' }
         ];
         if (user?.role === 'candidate') {
             links.push({ href: 'applications.html', label: 'Applications', key: 'applications' });

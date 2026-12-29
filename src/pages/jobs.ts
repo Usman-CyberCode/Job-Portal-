@@ -2,7 +2,7 @@ import { initNavbar } from '../components/navbar.js';
 import { INITIAL_CATEGORIES } from '../data/mockData.js';
 import { Job } from '../types/models.js';
 import { escapeHtml, getEl, getQueryParam } from '../utils/dom.js';
-import { getJobs, getSavedJobIds, toggleSavedJobId } from '../utils/storage.js';
+import { getCompareJobIds, getJobs, getSavedJobIds, toggleCompareJobId, toggleSavedJobId } from '../utils/storage.js';
 
 initNavbar('jobs');
 
@@ -163,7 +163,10 @@ function renderJobs(): void {
         </div>
         <div class="job-card-footer">
           <span class="badge badge-gray">${escapeHtml(job.category)}</span>
-          <div style="display:flex; gap:0.5rem;">
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm compare-card-btn" data-id="${escapeHtml(job.id)}">
+              ${getCompareJobIds().includes(job.id) ? 'Comparing' : 'Compare'}
+            </button>
             <button type="button" class="btn btn-secondary btn-sm save-card-btn" data-id="${escapeHtml(job.id)}">
               ${getSavedJobIds().includes(job.id) ? 'Saved' : 'Save Job'}
             </button>
@@ -174,6 +177,20 @@ function renderJobs(): void {
     `
     )
     .join('');
+
+  jobsList.querySelectorAll<HTMLButtonElement>('.compare-card-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      if (!id) return;
+      const res = toggleCompareJobId(id);
+      if (res.limitReached) {
+        window.alert('You can compare up to 3 jobs at a time. Remove one on the Compare page first.');
+        return;
+      }
+      btn.textContent = res.added ? 'Comparing' : 'Compare';
+      initNavbar('jobs');
+    });
+  });
 
   jobsList.querySelectorAll<HTMLButtonElement>('.save-card-btn').forEach((btn) => {
     btn.addEventListener('click', () => {

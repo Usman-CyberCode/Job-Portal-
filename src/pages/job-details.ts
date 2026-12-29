@@ -4,12 +4,14 @@ import {
   addApplicationSafely,
   addNotification,
   getCompanies,
+  getCompareJobIds,
   getCurrentUser,
   getJobReports,
   getJobs,
   getSavedJobIds,
   recordJobView,
   saveJobReports,
+  toggleCompareJobId,
   toggleSavedJobId
 } from '../utils/storage.js';
 
@@ -26,6 +28,7 @@ const applyName = getEl<HTMLInputElement>('apply-name');
 const applyEmail = getEl<HTMLInputElement>('apply-email');
 const applyCover = getEl<HTMLTextAreaElement>('apply-cover');
 const saveJobBtn = getEl<HTMLButtonElement>('save-job-btn');
+const compareJobBtn = getEl<HTMLButtonElement>('compare-job-btn');
 
 const currentUser = getCurrentUser();
 if (currentUser) {
@@ -130,6 +133,25 @@ saveJobBtn?.addEventListener('click', () => {
   if (!job) return;
   toggleSavedJobId(job.id);
   updateSaveButton();
+});
+
+function updateCompareButton(): void {
+  if (!compareJobBtn || !job) return;
+  const isComparing = getCompareJobIds().includes(job.id);
+  compareJobBtn.textContent = isComparing ? 'Remove from Compare' : 'Add to Compare';
+}
+
+updateCompareButton();
+
+compareJobBtn?.addEventListener('click', () => {
+  if (!job) return;
+  const res = toggleCompareJobId(job.id);
+  if (res.limitReached) {
+    window.alert('You can compare up to 3 jobs at a time.');
+    return;
+  }
+  updateCompareButton();
+  initNavbar('jobs');
 });
 
 applyForm?.addEventListener('submit', (e) => {
